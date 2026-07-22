@@ -1,0 +1,759 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "CCE";
+
+    // Enterprise Applications Data Model
+    var apps = new[]
+    {
+        new {
+            Key = "era",
+            Code = "REG-01",
+            Name = "eRA",
+            FullName = "e-Regulatory Affairs & Submissions",
+            Category = "reg",
+            CategoryName = "Quality & Regulatory",
+            Icon = "bi-shield-check",
+            IconStyle = "app-icon-era",
+            Status = "Active / Operational",
+            StatusClass = "app-status-active",
+            Desc = "Centralized submission tracking, license renewal workflows, product registration files, and global regulatory compliance repository.",
+            Users = "340 Users",
+            Version = "v4.2.1"
+        },
+        new {
+            Key = "eqara",
+            Code = "QA-02",
+            Name = "eQara",
+            FullName = "Quality Assurance & Risk Audit",
+            Category = "quality",
+            CategoryName = "Quality & Regulatory",
+            Icon = "bi-clipboard-check",
+            IconStyle = "app-icon-eqara",
+            Status = "Active / Operational",
+            StatusClass = "app-status-active",
+            Desc = "Enterprise quality management system for CAPA tracking, batch release approvals, facility audits, and deviation risk reporting.",
+            Users = "520 Users",
+            Version = "v3.8.0"
+        },
+        new {
+            Key = "fimo",
+            Code = "FIN-03",
+            Name = "FiMO",
+            FullName = "Financial Operations & Management",
+            Category = "finance",
+            CategoryName = "Financial",
+            Icon = "bi-graph-up-arrow",
+            IconStyle = "app-icon-fimo",
+            Status = "Scheduled Maintenance",
+            StatusClass = "app-status-warning",
+            Desc = "Integrated financial ledger, operational budget forecasting, vendor invoice approval routing, and enterprise asset management portal.",
+            Users = "180 Users",
+            Version = "v5.1.0"
+        },
+        new {
+            Key = "eportal",
+            Code = "ENT-04",
+            Name = "ePortal",
+            FullName = "Enterprise Knowledge & HR Portal",
+            Category = "hr",
+            CategoryName = "HR & Intranet",
+            Icon = "bi-diagram-3",
+            IconStyle = "app-icon-eportal",
+            Status = "Active / Operational",
+            StatusClass = "app-status-active",
+            Desc = "Unified intranet dashboard providing corporate announcements, HR self-service tools, policy repositories, and employee directory.",
+            Users = "1,200 Users",
+            Version = "v2.9.4"
+        },
+        new {
+            Key = "eportal-mli",
+            Code = "LOG-05",
+            Name = "ePortal MLI",
+            FullName = "Manufacturing & Logistics Integration",
+            Category = "ops",
+            CategoryName = "Operations",
+            Icon = "bi-boxes",
+            IconStyle = "app-icon-mli",
+            Status = "Active / Operational",
+            StatusClass = "app-status-active",
+            Desc = "Real-time manufacturing plant integration, warehouse inventory tracking, cold-chain monitoring, and logistics dispatch management.",
+            Users = "410 Users",
+            Version = "v3.4.2"
+        }
+    };
+
+    // News Announcements Model
+    var newsList = new[]
+    {
+        new {
+            Id = 1,
+            Tag = "Breaking Announcement",
+            Title = "Q3 Global Regulatory Compliance & Submission Framework Upgrade",
+            Snippet = "The eRA and eQara platforms have received major enhancements including automated dossier validation and multi-region eCTD support.",
+            Date = "Today, 09:30 AM",
+            Author = "Regulatory Tech Team",
+            Category = "System Update"
+        },
+        new {
+            Id = 2,
+            Tag = "Operational Notice",
+            Title = "FiMO Scheduled Maintenance Window & Ledger Sync",
+            Snippet = "Routine quarterly ledger reconciliation will take place this Saturday from 01:00 UTC to 04:00 UTC. System access will be read-only.",
+            Date = "Yesterday",
+            Author = "Finance Operations",
+            Category = "Maintenance"
+        },
+        new {
+            Id = 3,
+            Tag = "New Capability",
+            Title = "ePortal MLI Integrates Real-time IoT Cold-Chain Sensors",
+            Snippet = "Logistics managers can now track live temperature logs across all regional distribution centers directly within the MLI dashboard.",
+            Date = "18 Jul 2026",
+            Author = "Supply Chain IT",
+            Category = "Feature Launch"
+        }
+    };
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Enterprise Central Workspace</title>
+    <meta name="description" content="Centralized internal enterprise workspace portal for regulatory, quality, financial, and manufacturing applications." />
+
+    <!-- Google Fonts & Bootstrap Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Custom Three Frontend Design System -->
+    <link rel="stylesheet" href="~/css/three.css" asp-append-version="true" />
+</head>
+<body>
+
+    <!-- Ambient Floating Background Blur & Dots -->
+    <div class="ambient-glow">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="bg-dots"></div>
+    </div>
+
+    <!-- Main Page Layout Structure -->
+    <div class="app-layout">
+
+        <!-- ==========================================================================
+             1. NAVIGATION AREA (Sticky Glass Bar)
+             ========================================================================== -->
+        <header class="navbar-wrapper" id="navbarWrapper">
+            <div class="container">
+                <nav class="navbar" aria-label="Main Navigation">
+                    <!-- Brand Identity -->
+                    <a href="#" class="nav-brand" title="CCE">
+                        <div class="brand-icon">
+                            <span>DV</span>
+                        </div>
+                        <div class="brand-text">
+                            <span class="brand-name">CCE</span>
+                            <span class="brand-tag">Centralized Portal</span>
+                        </div>
+                    </a>
+
+                    <!-- Primary Links -->
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="#hero" class="nav-link active"><i class="bi bi-compass"></i> Overview</a></li>
+                        <li><a href="#news" class="nav-link"><i class="bi bi-megaphone"></i> News & Updates</a></li>
+                        <li><a href="#applications" class="nav-link"><i class="bi bi-grid-fill"></i> Applications</a></li>
+                        <li><a href="#system-status" class="nav-link"><i class="bi bi-activity"></i> System Status</a></li>
+                    </ul>
+
+                    <!-- Nav Right Actions -->
+                    <div class="nav-actions">
+                        <button type="button" class="nav-notification-btn" id="triggerNotificationBtn" title="Push Notifications (New News)">
+                            <i class="bi bi-bell"></i>
+                            <span class="notification-count" id="notifBadgeCount">1</span>
+                        </button>
+                        
+                        <a href="#applications" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;">
+                            <span>Launch System</span>
+                            <i class="bi bi-arrow-right-short" style="font-size: 18px;"></i>
+                        </a>
+
+                        <button type="button" class="nav-mobile-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu">
+                            <i class="bi bi-list"></i>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- ==========================================================================
+             2. FEATURED CONTENT & NEWS JUMBOTRON (Hero Section)
+             ========================================================================== -->
+        <section class="hero-section" id="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    
+                    <!-- Left: Hero Headline & Workspace Intros -->
+                    <div class="hero-content">
+                        <div class="hero-tag">
+                            <span class="badge badge-primary">
+                                <span class="badge-dot badge-dot-live"></span>
+                                News & Organizational Updates
+                            </span>
+                        </div>
+
+                        <h1 class="hero-headline">
+                            Elevate Your <span class="gradient-text">Workspace</span> Experience.
+                        </h1>
+
+                        <p class="hero-description">
+                            Access internal regulatory, quality assurance, financial, and logistics systems while staying informed with breaking organization announcements.
+                        </p>
+
+                        <div class="hero-ctas">
+                            <a href="#applications" class="btn btn-primary">
+                                <i class="bi bi-grid"></i>
+                                Explore Enterprise Apps
+                            </a>
+                            <button type="button" class="btn btn-secondary" onclick="openNewsModal(1)">
+                                <i class="bi bi-megaphone"></i>
+                                Read Latest News
+                            </button>
+                        </div>
+                    </div>
+
+                        <!-- Clean News Jumbotron Card (Focused purely on News & Announcements) -->
+                        <div class="jumbotron-card" id="jumbotronCard">
+                            <div class="jumbotron-header">
+                                <span class="badge badge-coral" id="jumbotronTag">
+                                    <i class="bi bi-megaphone-fill"></i>
+                                    @newsList[0].Tag
+                                </span>
+                                
+                                <div class="jumbotron-dots" title="Browse announcements">
+                                    <span class="jumbotron-dot active" onclick="switchNewsSlide(0)"></span>
+                                    <span class="jumbotron-dot" onclick="switchNewsSlide(1)"></span>
+                                    <span class="jumbotron-dot" onclick="switchNewsSlide(2)"></span>
+                                </div>
+                            </div>
+
+                            <div class="jumbotron-body">
+                                <h2 class="jumbotron-news-title" id="jumbotronTitle">
+                                    @newsList[0].Title
+                                </h2>
+                                <p class="jumbotron-news-snippet" id="jumbotronSnippet">
+                                    @newsList[0].Snippet
+                                </p>
+                            </div>
+
+                            <div class="jumbotron-footer">
+                                <div class="jumbotron-meta">
+                                    <span class="jumbotron-meta-item" id="jumbotronAuthor">
+                                        <i class="bi bi-person-circle"></i> @newsList[0].Author
+                                    </span>
+                                    <span>•</span>
+                                    <span class="jumbotron-meta-item" id="jumbotronDate">
+                                        <i class="bi bi-clock"></i> @newsList[0].Date
+                                    </span>
+                                </div>
+
+                                <button type="button" class="btn btn-primary" style="padding: 8px 18px; font-size: 13px;" id="jumbotronReadBtn" onclick="openNewsModal(1)">
+                                    <span>Read Full Story</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             3. APPLICATION WORKSPACE (Responsive Cards Grid with Prominent Icons)
+             ========================================================================== -->
+        <section class="workspace-section" id="applications">
+            <div class="container">
+                
+                <!-- Workspace Title & Category Filter Pills (No Search Bar as Requested) -->
+                <div class="workspace-header-bar">
+                    <div>
+                        <span class="badge badge-primary" style="margin-bottom: 8px;">Workspace Directory</span>
+                        <h2 class="section-title">Core Enterprise Systems</h2>
+                        <p class="section-subtitle">Select an application card to access workflows, documentation, and operational portals.</p>
+                    </div>
+
+                    <!-- Category Pills Filter -->
+                    <div class="filter-pills" role="tablist" aria-label="Application categories">
+                        <button type="button" class="filter-pill active" data-category="all" onclick="filterCategory('all', this)">All Apps</button>
+                        <button type="button" class="filter-pill" data-category="reg" onclick="filterCategory('reg', this)">Regulatory</button>
+                        <button type="button" class="filter-pill" data-category="quality" onclick="filterCategory('quality', this)">Quality & Risk</button>
+                        <button type="button" class="filter-pill" data-category="finance" onclick="filterCategory('finance', this)">Finance</button>
+                        <button type="button" class="filter-pill" data-category="hr" onclick="filterCategory('hr', this)">HR & Portal</button>
+                        <button type="button" class="filter-pill" data-category="ops" onclick="filterCategory('ops', this)">Logistics</button>
+                    </div>
+                </div>
+
+                <!-- 12-Column Responsive Application Grid -->
+                <div class="apps-grid" id="appsGrid">
+                    @foreach (var app in apps)
+                    {
+                        <div class="app-card" data-category="@app.Category" onclick="openAppModal('@app.Key')">
+                            <div>
+                                <div class="app-card-top">
+                                    <!-- PROMINENT / BIGGER ICON CONTAINER (68x68px, font 34px) -->
+                                    <div class="app-icon-wrapper @app.IconStyle">
+                                        <i class="bi @app.Icon"></i>
+                                    </div>
+                                    <span class="app-card-code">@app.Code</span>
+                                </div>
+
+                                <div class="app-card-title">
+                                    <span>@app.Name</span>
+                                    <i class="bi bi-patch-check-fill" style="color: var(--color-primary); font-size: 16px;"></i>
+                                </div>
+                                <div class="app-card-subtitle">@app.FullName</div>
+                                <p class="app-card-desc">@app.Desc</p>
+                            </div>
+
+                            <div class="app-card-footer">
+                                <div class="app-status @app.StatusClass">
+                                    <span class="badge-dot badge-dot-live"></span>
+                                    <span>@app.Status</span>
+                                </div>
+
+                                <span class="app-launch-btn">
+                                    <span>Open</span>
+                                    <i class="bi bi-arrow-up-right"></i>
+                                </span>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             4. INTERACTIVE EXPERIENCE: PUSH NOTIFICATION FOR NEW NEWS
+             ========================================================================== -->
+        <div class="push-notification-toast" id="pushNotifToast" role="alert" aria-live="assertive">
+            <div class="toast-header">
+                <div class="toast-title-group">
+                    <div class="toast-icon-pulse">
+                        <i class="bi bi-megaphone-fill"></i>
+                    </div>
+                    <div>
+                        <div class="toast-title">New Organizational Announcement</div>
+                        <div class="toast-time">Just Now • Internal Alert</div>
+                    </div>
+                </div>
+                <button type="button" class="toast-close-btn" onclick="closeNotificationToast()" title="Dismiss notification">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <div class="toast-body" id="toastMessage">
+                <strong>Q3 Regulatory Submission Update:</strong> New eCTD validation templates are now active in <strong>eRA</strong> and <strong>eQara</strong> portals.
+            </div>
+            <div class="toast-actions">
+                <button type="button" class="btn btn-primary toast-action-btn" onclick="openNewsModal(1); closeNotificationToast();">
+                    Read Update
+                </button>
+                <button type="button" class="btn btn-ghost toast-action-btn" onclick="closeNotificationToast()">
+                    Remind Later
+                </button>
+            </div>
+        </div>
+
+        <!-- ==========================================================================
+             5. CONTEXTUAL DIALOGS & MODALS (App Detail & News Reader)
+             ========================================================================== -->
+        <!-- Application Detail Modal -->
+        <div class="modal-backdrop" id="appModalBackdrop" onclick="closeAppModal(event)">
+            <div class="modal-card" onclick="event.stopPropagation()">
+                <div class="modal-header">
+                    <div class="modal-title-box">
+                        <div class="app-icon-wrapper app-icon-era" id="modalAppIcon">
+                            <i class="bi bi-shield-check" id="modalAppIconClass"></i>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 22px; font-weight: 800;" id="modalAppName">eRA</h3>
+                            <span style="font-size: 13px; color: var(--color-primary);" id="modalAppFullName">e-Regulatory Affairs & Submissions</span>
+                        </div>
+                    </div>
+                    <button type="button" class="toast-close-btn" onclick="closeAppModalDirect()"><i class="bi bi-x-lg"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+                        <span class="badge badge-primary" id="modalAppCategory">Quality & Regulatory</span>
+                        <span class="badge badge-accent" id="modalAppStatus"><span class="badge-dot badge-dot-live"></span> Operational</span>
+                        <span class="badge badge-glass" id="modalAppVersion">v4.2.1</span>
+                    </div>
+
+                    <p style="font-size: 15px; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 24px;" id="modalAppDesc">
+                        Centralized submission tracking, license renewal workflows, product registration files, and global regulatory compliance repository.
+                    </p>
+
+                    <div style="background: var(--color-bg); padding: 20px; border-radius: 14px; border: 1px solid var(--color-border); margin-bottom: 24px;">
+                        <div style="font-size: 13px; font-weight: 700; color: var(--color-text-primary); margin-bottom: 12px;">System Capabilities & Integrations</div>
+                        <ul style="font-size: 13px; color: var(--color-text-secondary); padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+                            <li>Automated eCTD structure compilation and regional health authority routing.</li>
+                            <li>Real-time sync with eQara CAPA and quality audit logs.</li>
+                            <li>Multi-user simultaneous document reviewing with digital signatures.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" onclick="closeAppModalDirect()">Close</button>
+                    <a href="#" class="btn btn-primary" id="modalLaunchBtn" target="_blank">
+                        <span>Launch Application</span>
+                        <i class="bi bi-box-arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- News Reader Modal -->
+        <div class="modal-backdrop" id="newsModalBackdrop" onclick="closeNewsModal(event)">
+            <div class="modal-card" onclick="event.stopPropagation()">
+                <div class="modal-header">
+                    <div>
+                        <span class="badge badge-coral" id="newsModalTag" style="margin-bottom: 8px;">Breaking Announcement</span>
+                        <h3 style="font-size: 20px; font-weight: 800; line-height: 1.3;" id="newsModalTitle">
+                            Q3 Global Regulatory Compliance & Submission Framework Upgrade
+                        </h3>
+                    </div>
+                    <button type="button" class="toast-close-btn" onclick="closeNewsModalDirect()"><i class="bi bi-x-lg"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div style="font-size: 13px; color: var(--color-text-muted); margin-bottom: 20px; display: flex; gap: 16px;">
+                        <span><i class="bi bi-person"></i> <span id="newsModalAuthor">Regulatory Tech Team</span></span>
+                        <span><i class="bi bi-calendar3"></i> <span id="newsModalDate">Today, 09:30 AM</span></span>
+                    </div>
+
+                    <div style="font-size: 15px; color: var(--color-text-secondary); line-height: 1.7; display: flex; flex-direction: column; gap: 16px;" id="newsModalContent">
+                        <p>We are pleased to announce the deployment of the Q3 Enterprise Framework Upgrade across the central workspace platform. This release introduces integrated submission tracking between <strong>eRA</strong> and <strong>eQara</strong> modules.</p>
+                        <p>Key highlights include streamlined multi-region dossier filing, reduced approval latency by up to 30%, and enhanced audit logging for all regulatory actions.</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="closeNewsModalDirect()">Got It</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================================================
+             6. FOOTER
+             ========================================================================== -->
+        <footer class="footer" id="system-status">
+            <div class="container">
+                <div class="footer-top">
+                    <div>
+                        <div class="nav-brand" style="margin-bottom: 12px;">
+                            <div class="brand-icon" style="width: 36px; height: 36px; font-size: 16px;">DV</div>
+                            <div class="brand-text">
+                                <span class="brand-name" style="font-size: 17px;">CCE</span>
+                            </div>
+                        </div>
+                        <p class="footer-brand-desc">
+                            Centralized internal enterprise application suite designed for pharmaceutical, quality assurance, regulatory, and logistics excellence.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="footer-col-title">Primary Applications</div>
+                        <ul class="footer-links">
+                            <li><a href="#applications" class="footer-link">eRA Submissions</a></li>
+                            <li><a href="#applications" class="footer-link">eQara Quality Portal</a></li>
+                            <li><a href="#applications" class="footer-link">FiMO Ledger</a></li>
+                            <li><a href="#applications" class="footer-link">ePortal HR</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="footer-col-title">Workspace Support</div>
+                        <ul class="footer-links">
+                            <li><a href="#" class="footer-link">IT Helpdesk Ticket</a></li>
+                            <li><a href="#" class="footer-link">System Documentation</a></li>
+                            <li><a href="#" class="footer-link">Security Policies</a></li>
+                            <li><a href="#" class="footer-link">Release Notes</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="footer-col-title">System Status</div>
+                        <div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start;">
+                            <div class="footer-status-pill">
+                                <span class="badge-dot badge-dot-live"></span>
+                                <span>All Enterprise Systems Operational</span>
+                            </div>
+                            <span style="font-size: 12px; color: var(--color-text-muted);">
+                                Last security check: Today 11:00 AM • SSL 256-bit Encrypted
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <div>
+                        &copy; 2026 CCE Internal Enterprise Portal. Designed with modern design principles.
+                    </div>
+                    <div style="display: flex; gap: 20px;">
+                        <a href="#" class="footer-link">Privacy Policy</a>
+                        <a href="#" class="footer-link">Terms of Service</a>
+                        <a href="#" class="footer-link">Security Center</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ==========================================================================
+         Client-side JavaScript Interactivity
+         ========================================================================== -->
+    <script>
+        // News Announcements Data for Jumbotron & Modal
+        const newsArticles = [
+            {
+                tag: "Breaking Announcement",
+                title: "Q3 Global Regulatory Compliance & Submission Framework Upgrade",
+                snippet: "The eRA and eQara platforms have received major enhancements including automated dossier validation and multi-region eCTD support.",
+                author: "Regulatory Tech Team",
+                date: "Today, 09:30 AM",
+                body: "We are pleased to announce the deployment of the Q3 Enterprise Framework Upgrade across the central workspace platform. This release introduces integrated submission tracking between eRA and eQara modules. Key highlights include streamlined multi-region dossier filing, reduced approval latency by up to 30%, and enhanced audit logging for all regulatory actions."
+            },
+            {
+                tag: "Operational Notice",
+                title: "FiMO Scheduled Maintenance Window & Ledger Sync",
+                snippet: "Routine quarterly ledger reconciliation will take place this Saturday from 01:00 UTC to 04:00 UTC. System access will be read-only during this time.",
+                author: "Finance Operations",
+                date: "Yesterday",
+                body: "Please be advised that the Financial Operations & Management system (FiMO) will undergo scheduled maintenance this Saturday. All ledger updates and invoice approvals will be queued automatically. System services will resume fully at 04:15 UTC."
+            },
+            {
+                tag: "New Feature",
+                title: "ePortal MLI Integrates Real-time IoT Cold-Chain Sensors",
+                snippet: "Logistics managers can now track live temperature logs across all regional distribution centers directly within the MLI dashboard.",
+                author: "Supply Chain IT",
+                date: "18 Jul 2026",
+                body: "The Manufacturing & Logistics Integration portal (ePortal MLI) now supports live sensor feeds from logistics fleets and cold storage units. Automated alerts will trigger instantly in eQara if environmental thresholds deviate."
+            }
+        ];
+
+        // App Information for Detail Modal
+        const appsData = {
+            'era': {
+                name: 'eRA',
+                fullName: 'e-Regulatory Affairs & Submissions',
+                code: 'REG-01',
+                category: 'Quality & Regulatory',
+                iconClass: 'bi-shield-check',
+                iconStyle: 'app-icon-era',
+                status: 'Active / Operational',
+                version: 'v4.2.1',
+                desc: 'Centralized submission tracking, license renewal workflows, product registration files, and global regulatory compliance repository.'
+            },
+            'eqara': {
+                name: 'eQara',
+                fullName: 'Quality Assurance & Risk Audit',
+                code: 'QA-02',
+                category: 'Quality & Regulatory',
+                iconClass: 'bi-clipboard-check',
+                iconStyle: 'app-icon-eqara',
+                status: 'Active / Operational',
+                version: 'v3.8.0',
+                desc: 'Enterprise quality management system for CAPA tracking, batch release approvals, facility audits, and deviation risk reporting.'
+            },
+            'fimo': {
+                name: 'FiMO',
+                fullName: 'Financial Operations & Management',
+                code: 'FIN-03',
+                category: 'Financial',
+                iconClass: 'bi-graph-up-arrow',
+                iconStyle: 'app-icon-fimo',
+                status: 'Scheduled Maintenance',
+                version: 'v5.1.0',
+                desc: 'Integrated financial ledger, operational budget forecasting, vendor invoice approval routing, and enterprise asset management portal.'
+            },
+            'eportal': {
+                name: 'ePortal',
+                fullName: 'Enterprise Knowledge & HR Portal',
+                code: 'ENT-04',
+                category: 'HR & Intranet',
+                iconClass: 'bi-diagram-3',
+                iconStyle: 'app-icon-eportal',
+                status: 'Active / Operational',
+                version: 'v2.9.4',
+                desc: 'Unified intranet dashboard providing corporate announcements, HR self-service tools, policy repositories, and employee directory.'
+            },
+            'eportal-mli': {
+                name: 'ePortal MLI',
+                fullName: 'Manufacturing & Logistics Integration',
+                code: 'LOG-05',
+                category: 'Operations',
+                iconClass: 'bi-boxes',
+                iconStyle: 'app-icon-mli',
+                status: 'Active / Operational',
+                version: 'v3.4.2',
+                desc: 'Real-time manufacturing plant integration, warehouse inventory tracking, cold-chain monitoring, and logistics dispatch management.'
+            },
+            'risk-tracker': {
+                name: 'Risk Tracker',
+                fullName: 'Operational Risk & Incident Prevention',
+                code: 'RSK-06',
+                category: 'Quality & Regulatory',
+                iconClass: 'bi-exclamation-triangle',
+                iconStyle: 'app-icon-risk',
+                status: 'Active / Operational',
+                version: 'v1.6.0',
+                desc: 'Real-time enterprise hazard tracking, CAPA investigation workflows, safety compliance metrics, and predictive risk scoring.'
+            }
+        };
+
+        // Sticky Navbar Glass Scroll Listener
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbarWrapper');
+            if (window.scrollY > 40) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Navigation Menu Toggle
+        document.getElementById('mobileMenuToggle').addEventListener('click', () => {
+            document.getElementById('navMenu').classList.toggle('mobile-open');
+        });
+
+        // Category Filter Pills Handler
+        function filterCategory(cat, element) {
+            // Update active pill styling
+            document.querySelectorAll('.filter-pill').forEach(pill => pill.classList.remove('active'));
+            element.classList.add('active');
+
+            // Filter App Cards
+            const cards = document.querySelectorAll('#appsGrid .app-card');
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (cat === 'all' || cardCat === cat) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // News Jumbotron Slide Switcher
+        let currentNewsIdx = 0;
+        function switchNewsSlide(idx) {
+            currentNewsIdx = idx;
+            const article = newsArticles[idx];
+            
+            document.getElementById('jumbotronTag').innerHTML = `<i class="bi bi-lightning-charge-fill"></i> ${article.tag}`;
+            document.getElementById('jumbotronTitle').innerText = article.title;
+            document.getElementById('jumbotronSnippet').innerText = article.snippet;
+            document.getElementById('jumbotronAuthor').innerHTML = `<i class="bi bi-person-circle"></i> ${article.author}`;
+            document.getElementById('jumbotronDate').innerHTML = `<i class="bi bi-clock"></i> ${article.date}`;
+            document.getElementById('jumbotronReadBtn').onclick = () => openNewsModal(idx + 1);
+
+            const dots = document.querySelectorAll('.jumbotron-dot');
+            dots.forEach((dot, i) => {
+                if (i === idx) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+        }
+
+        // Auto rotate News Jumbotron every 7 seconds
+        setInterval(() => {
+            currentNewsIdx = (currentNewsIdx + 1) % newsArticles.length;
+            switchNewsSlide(currentNewsIdx);
+        }, 7000);
+
+        // App Detail Modal Open/Close Logic
+        function openAppModal(key) {
+            const data = appsData[key];
+            if (!data) return;
+
+            document.getElementById('modalAppName').innerText = data.name;
+            document.getElementById('modalAppFullName').innerText = data.fullName;
+            document.getElementById('modalAppCategory').innerText = data.category;
+            document.getElementById('modalAppStatus').innerHTML = `<span class="badge-dot badge-dot-live"></span> ${data.status}`;
+            document.getElementById('modalAppVersion').innerText = data.version;
+            document.getElementById('modalAppDesc').innerText = data.desc;
+
+            const iconContainer = document.getElementById('modalAppIcon');
+            iconContainer.className = `app-icon-wrapper ${data.iconStyle}`;
+            document.getElementById('modalAppIconClass').className = `bi ${data.iconClass}`;
+
+            document.getElementById('appModalBackdrop').classList.add('show');
+        }
+
+        function closeAppModalDirect() {
+            document.getElementById('appModalBackdrop').classList.remove('show');
+        }
+
+        function closeAppModal(e) {
+            if (e.target.id === 'appModalBackdrop') {
+                closeAppModalDirect();
+            }
+        }
+
+        // News Reader Modal Open/Close Logic
+        function openNewsModal(id) {
+            const article = newsArticles[id - 1] || newsArticles[0];
+            document.getElementById('newsModalTag').innerText = article.tag;
+            document.getElementById('newsModalTitle').innerText = article.title;
+            document.getElementById('newsModalAuthor').innerText = article.author;
+            document.getElementById('newsModalDate').innerText = article.date;
+            document.getElementById('newsModalContent').innerHTML = `<p>${article.body}</p>`;
+            document.getElementById('newsModalBackdrop').classList.add('show');
+        }
+
+        function closeNewsModalDirect() {
+            document.getElementById('newsModalBackdrop').classList.remove('show');
+        }
+
+        function closeNewsModal(e) {
+            if (e.target.id === 'newsModalBackdrop') {
+                closeNewsModalDirect();
+            }
+        }
+
+        // Push Notification Toast Logic
+        function showNotificationToast() {
+            document.getElementById('pushNotifToast').classList.add('show');
+        }
+
+        function closeNotificationToast() {
+            document.getElementById('pushNotifToast').classList.remove('show');
+        }
+
+        // Bell button triggers notification toast
+        document.getElementById('triggerNotificationBtn').addEventListener('click', () => {
+            showNotificationToast();
+        });
+
+        // Trigger push notification automatically on initial page load after 1.5 seconds
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                showNotificationToast();
+            }, 1500);
+        });
+
+        // Keyboard ESC key handler for modals and toasts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeAppModalDirect();
+                closeNewsModalDirect();
+                closeNotificationToast();
+            }
+        });
+    </script>
+</body>
+</html>

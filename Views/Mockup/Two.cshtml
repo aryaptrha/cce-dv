@@ -1,0 +1,301 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "CCE";
+
+    // The 5 Core Enterprise Applications
+    var apps = new[]
+    {
+        new {
+            Key = "era",
+            Code = "REG-01",
+            Name = "eRA",
+            FullName = "e-Regulatory Affairs & Submissions",
+            Label = "01",
+            Icon = "bi-shield-check",
+            Status = "Active / Operational",
+            StatusClass = "badge-success",
+            Desc = "Centralized submission tracking, license renewal workflows, product registration files, and global regulatory compliance repository."
+        },
+        new {
+            Key = "eqara",
+            Code = "QA-02",
+            Name = "eQara",
+            FullName = "Quality Assurance & Risk Audit",
+            Label = "02",
+            Icon = "bi-clipboard-check",
+            Status = "Active / Operational",
+            StatusClass = "badge-success",
+            Desc = "Enterprise quality management system for CAPA tracking, batch release approvals, facility audits, and deviation risk reporting."
+        },
+        new {
+            Key = "fimo",
+            Code = "FIN-03",
+            Name = "FiMO",
+            FullName = "Financial Operations & Management",
+            Label = "03",
+            Icon = "bi-graph-up-arrow",
+            Status = "Scheduled Update",
+            StatusClass = "badge-warning",
+            Desc = "Integrated financial ledger, operational budget forecasting, vendor invoice approval routing, and enterprise asset management portal."
+        },
+        new {
+            Key = "eportal",
+            Code = "ENT-04",
+            Name = "ePortal",
+            FullName = "Enterprise Knowledge & HR Portal",
+            Label = "04",
+            Icon = "bi-diagram-3",
+            Status = "Active / Operational",
+            StatusClass = "badge-success",
+            Desc = "Unified intranet dashboard providing corporate announcements, HR self-service tools, policy repositories, and employee directory."
+        },
+        new {
+            Key = "eportal-mli",
+            Code = "LOG-05",
+            Name = "ePortal MLI",
+            FullName = "Manufacturing & Logistics Integration",
+            Label = "05",
+            Icon = "bi-boxes",
+            Status = "Active / Operational",
+            StatusClass = "badge-success",
+            Desc = "Real-time manufacturing plant integration, warehouse inventory tracking, cold-chain monitoring, and logistics dispatch management."
+        }
+    };
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Workspace</title>
+    
+    <!-- Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <!-- Corporate Style Guide Sheet -->
+    <link rel="stylesheet" href="~/css/two.css" asp-append-version="true">
+</head>
+<body>
+
+    <!-- ==========================================================================
+         1. NAVBAR
+         ========================================================================== -->
+    <header class="dv-navbar">
+        <div class="dv-navbar-inner">
+            
+            <!-- Brand Mark -->
+            <a href="#" class="dv-brand">
+                <div class="dv-brand-logo">DV</div>
+                <div class="dv-brand-info">
+                    <span class="dv-brand-title">CCE</span>
+                    <span class="dv-brand-subtitle">Internal Enterprise Portal</span>
+                </div>
+            </a>
+
+            <!-- Primary Nav Links -->
+            <nav>
+                <ul class="dv-nav-links">
+                    <li><a href="#" class="dv-nav-link active"><i class="bi bi-house-door"></i> Home</a></li>
+                    <li><a href="#applications" class="dv-nav-link"><i class="bi bi-grid-3x3-gap"></i> Applications</a></li>
+                    <li><a href="#news" class="dv-nav-link"><i class="bi bi-newspaper"></i> News</a></li>
+                    <li><a href="#footer" class="dv-nav-link"><i class="bi bi-life-preserver"></i> Support</a></li>
+                </ul>
+            </nav>
+
+            <!-- Nav Actions -->
+            <div class="dv-nav-actions">
+                <button class="btn btn-ghost" 
+                        data-push-toast
+                        data-toast-title="User Session" 
+                        data-toast-msg="Signed in as arya@cce.local (Enterprise User)" 
+                        data-toast-type="info">
+                    <i class="bi bi-person-circle"></i>
+                    <span>arya@cce.local</span>
+                </button>
+
+                <button class="btn btn-primary" 
+                        data-push-toast
+                        data-toast-title="Workspace Launcher" 
+                        data-toast-msg="Initializing secure enterprise session environment..." 
+                        data-toast-type="success">
+                    <span>Open workspace</span>
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+
+                <button class="dv-mobile-toggle" id="dvMobileToggle" aria-label="Toggle Navigation Menu">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="dv-mobile-drawer" id="dvMobileDrawer" aria-hidden="true">
+        <div class="dv-drawer-backdrop" id="dvDrawerBackdrop"></div>
+        <div class="dv-drawer-content">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--color-border);">
+                <div class="dv-brand">
+                    <div class="dv-brand-logo">DV</div>
+                    <div class="dv-brand-info">
+                        <span class="dv-brand-title">CCE</span>
+                        <span class="dv-brand-subtitle">Enterprise Portal</span>
+                    </div>
+                </div>
+                <button class="btn btn-ghost" id="dvDrawerClose" style="padding: 4px;" aria-label="Close menu">
+                    <i class="bi bi-x-lg" style="font-size: 20px;"></i>
+                </button>
+            </div>
+
+            <ul class="dv-nav-links" style="display: flex; flex-direction: column; gap: 12px;">
+                <li><a href="#" class="dv-nav-link active"><i class="bi bi-house-door"></i> Home</a></li>
+                <li><a href="#applications" class="dv-nav-link"><i class="bi bi-grid-3x3-gap"></i> Applications</a></li>
+                <li><a href="#news" class="dv-nav-link"><i class="bi bi-newspaper"></i> News</a></li>
+                <li><a href="#footer" class="dv-nav-link"><i class="bi bi-life-preserver"></i> Support</a></li>
+            </ul>
+
+            <div style="margin-top: auto; padding-top: 24px; border-top: 1px solid var(--color-border);">
+                <button class="btn btn-primary" style="width: 100%;" 
+                        data-push-toast
+                        data-toast-title="Workspace Launcher" 
+                        data-toast-msg="Opening secure workspace..." 
+                        data-toast-type="success">
+                    <span>Open workspace</span>
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MAIN CONTENT CONTAINER
+         ========================================================================== -->
+    <main class="dv-main-container">
+
+        <!-- ==========================================================================
+             2. JUMBOTRON (HERO)
+             ========================================================================== -->
+        <section class="dv-jumbotron" id="news" aria-label="Featured News">
+            <div class="dv-jumbo-media">
+                <img class="dv-jumbo-img"
+                     src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80"
+                     alt="Team collaborating in a modern enterprise workspace" />
+                <div class="dv-jumbo-scrim"></div>
+                
+                <span class="dv-jumbo-badge">
+                    <span class="dv-jumbo-badge-dot"></span>
+                    Latest Corporate Update · Jan 2026
+                </span>
+
+                <div class="dv-jumbo-overlay-content">
+                    <div class="dv-jumbo-eyebrow">Featured News</div>
+                    <h1 class="dv-jumbo-title">
+                        Reimagining our internal operations for the year ahead.
+                    </h1>
+                </div>
+            </div>
+
+            <div class="dv-jumbo-body">
+                <p class="dv-jumbo-lede">
+                    A single workspace for the five systems that power the company —
+                    designed to feel calm, coherent, and fast.
+                </p>
+
+                <div class="dv-jumbo-meta">
+                    <button class="btn btn-primary" 
+                            data-push-toast
+                            data-toast-title="Corporate News" 
+                            data-toast-msg="Loading full strategic bulletin: Digital Operations Upgrade 2026" 
+                            data-toast-type="info">
+                        <span>Read the news</span>
+                        <i class="bi bi-arrow-up-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             3. LIST OF APPLICATIONS
+             ========================================================================== -->
+        <section class="dv-apps-section" id="applications" aria-label="Enterprise Applications">
+            
+            <div class="dv-section-head">
+                <div>
+                    <h2 class="dv-section-title">Applications</h2>
+                    <p class="dv-section-desc">Access the core enterprise systems powering company operations.</p>
+                </div>
+                <span class="badge badge-success">5 Connected Systems</span>
+            </div>
+
+            <div class="dv-apps-grid">
+                @foreach (var app in apps)
+                {
+                    <article class="dv-app-card">
+                        <div class="dv-app-header">
+                            <div class="dv-app-icon">
+                                <i class="bi @app.Icon"></i>
+                            </div>
+                            <span class="dv-app-number">@app.Label</span>
+                        </div>
+
+                        <div class="dv-app-info">
+                            <span class="dv-app-subtitle">@app.Code</span>
+                            <h3 class="dv-app-title">@app.Name</h3>
+                            <p class="dv-app-desc">@app.Desc</p>
+                        </div>
+
+                        <div class="dv-app-footer">
+                            <span class="badge @app.StatusClass">
+                                <span class="badge-dot"></span>@app.Status
+                            </span>
+
+                            <button class="btn btn-primary btn-sm" 
+                                    data-push-toast
+                                    data-toast-title="Launching System" 
+                                    data-toast-msg="Connecting to @app.Name (@app.FullName)..." 
+                                    data-toast-type="info">
+                                <span>Launch App</span>
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </button>
+                        </div>
+                    </article>
+                }
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==========================================================================
+         4. FOOTER
+         ========================================================================== -->
+    <footer class="dv-footer" id="footer">
+        <div class="dv-footer-inner">
+            <div class="dv-brand">
+                <div class="dv-brand-logo">DV</div>
+                <span class="dv-brand-title">CCE</span>
+            </div>
+
+            <ul class="dv-footer-links">
+                <li><a href="#" class="dv-footer-link">Home</a></li>
+                <li><a href="#applications" class="dv-footer-link">Applications</a></li>
+                <li><a href="#news" class="dv-footer-link">News</a></li>
+                <li><a href="#footer" class="dv-footer-link">Support</a></li>
+            </ul>
+
+            <div class="dv-footer-copy">
+                <span>© 2026 PT Darya-Varia Laboratoria Tbk · Internal build v2.4</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         5. PUSH NOTIFICATION DUMMY CONTAINER
+         ========================================================================== -->
+    <div class="dv-notify-container" id="dvNotifyContainer" aria-live="polite" aria-label="Notifications region"></div>
+
+    <!-- Corporate Script -->
+    <script src="~/js/two.js" asp-append-version="true"></script>
+</body>
+</html>

@@ -1,0 +1,1626 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "CCE Workspace";
+
+    // Enterprise Applications Data Model with SVG Icon markup
+    var apps = new[]
+    {
+        new {
+            Key = "era",
+            Code = "REG-01",
+            Name = "eRA",
+            FullName = "Regulatory & Submissions Hub",
+            Category = "reg",
+            CategoryName = "Quality & Regulatory",
+            SvgIcon = @"<svg width=""22"" height=""22"" viewBox=""0 0 24 24"" fill=""none"" stroke=""currentColor"" stroke-width=""1.75"" stroke-linecap=""round"" stroke-linejoin=""round""><path d=""M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z""/><polyline points=""14 2 14 8 20 8""/><path d=""M9 15l2 2 4-4""/></svg>",
+            Status = "All Good",
+            StatusClass = "status-active",
+            Desc = "Track regional filing submissions, product registration files, and licensing renewals in one place.",
+            Users = "340 team members",
+            Version = "v4.2.1",
+            Tag = "Daily Essential"
+        },
+        new {
+            Key = "eqara",
+            Code = "QA-02",
+            Name = "eQara",
+            FullName = "Quality & Risk Audit",
+            Category = "quality",
+            CategoryName = "Quality & Regulatory",
+            SvgIcon = @"<svg width=""22"" height=""22"" viewBox=""0 0 24 24"" fill=""none"" stroke=""currentColor"" stroke-width=""1.75"" stroke-linecap=""round"" stroke-linejoin=""round""><path d=""M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z""/><polyline points=""9 12 11 14 15 10""/></svg>",
+            Status = "All Good",
+            StatusClass = "status-active",
+            Desc = "Keep your team compliant with CAPA workflows, facility audit reports, and batch release approvals.",
+            Users = "520 team members",
+            Version = "v3.8.0",
+            Tag = "Frequent"
+        },
+        new {
+            Key = "fimo",
+            Code = "FIN-03",
+            Name = "FiMO",
+            FullName = "Finance & Expense Hub",
+            Category = "finance",
+            CategoryName = "Finance",
+            SvgIcon = @"<svg width=""22"" height=""22"" viewBox=""0 0 24 24"" fill=""none"" stroke=""currentColor"" stroke-width=""1.75"" stroke-linecap=""round"" stroke-linejoin=""round""><rect x=""2"" y=""4"" width=""20"" height=""16"" rx=""2""/><line x1=""2"" y1=""10"" x2=""22"" y2=""10""/></svg>",
+            Status = "Quick Break",
+            StatusClass = "status-warning",
+            Desc = "Manage team budgets, approve vendor invoices, and check real-time project expense ledgers.",
+            Users = "180 team members",
+            Version = "v5.1.0",
+            Tag = "Maintenance"
+        },
+        new {
+            Key = "eportal",
+            Code = "ENT-04",
+            Name = "ePortal",
+            FullName = "Team Intranet & HR",
+            Category = "hr",
+            CategoryName = "HR & Intranet",
+            SvgIcon = @"<svg width=""22"" height=""22"" viewBox=""0 0 24 24"" fill=""none"" stroke=""currentColor"" stroke-width=""1.75"" stroke-linecap=""round"" stroke-linejoin=""round""><path d=""M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2""/><circle cx=""9"" cy=""7"" r=""4""/><path d=""M23 21v-2a4 4 0 0 0-3-3.87""/><path d=""M16 3.13a4 4 0 0 1 0 7.75""/></svg>",
+            Status = "All Good",
+            StatusClass = "status-active",
+            Desc = "Your hub for company news, HR self-service tools, team directories, and internal policy guides.",
+            Users = "1,200 team members",
+            Version = "v2.9.4",
+            Tag = "Popular"
+        },
+        new {
+            Key = "mli",
+            Code = "LOG-05",
+            Name = "ePortal MLI",
+            FullName = "Manufacturing & Logistics",
+            Category = "ops",
+            CategoryName = "Operations",
+            SvgIcon = @"<svg width=""22"" height=""22"" viewBox=""0 0 24 24"" fill=""none"" stroke=""currentColor"" stroke-width=""1.75"" stroke-linecap=""round"" stroke-linejoin=""round""><rect x=""1"" y=""3"" width=""15"" height=""13""/><polygon points=""16 8 20 8 23 11 23 16 16 16 16 8""/><circle cx=""5.5"" cy=""18.5"" r=""2.5""/><circle cx=""18.5"" cy=""18.5"" r=""2.5""/></svg>",
+            Status = "All Good",
+            StatusClass = "status-active",
+            Desc = "Monitor warehouse inventory, cold-chain shipments, and plant operations in real-time.",
+            Users = "410 team members",
+            Version = "v3.4.2",
+            Tag = "Live Fleet"
+        }
+    };
+
+    // Featured News Announcements Model
+    var newsList = new[]
+    {
+        new {
+            Id = 1,
+            Tag = "Good to Know",
+            Title = "Simplified Regulatory Submission Protocol is Now Live across CCE",
+            Snippet = "We've upgraded eRA v4.2 to streamline your global filings! Say goodbye to complex multi-step validations—the new interface guides you step-by-step.",
+            Date = "Today, 9:30 AM",
+            Author = "Tech Governance Team",
+            Category = "System Update",
+            ReadTime = "2 min read",
+            Image = "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80"
+        },
+        new {
+            Id = 2,
+            Tag = "Short Maintenance",
+            Title = "FiMO Finance Ledger Maintenance This Saturday",
+            Snippet = "FiMO will take a brief 3-hour nap this Saturday from 01:00 UTC for database optimization. View-only mode will remain available.",
+            Date = "Yesterday, 4:45 PM",
+            Author = "Infra Team",
+            Category = "Maintenance",
+            ReadTime = "1 min read",
+            Image = "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=600&q=80"
+        },
+        new {
+            Id = 3,
+            Tag = "New Feature",
+            Title = "Real-Time CAPA Alerts Added to Your eQara Dashboard",
+            Snippet = "You can now receive instant desktop notifications whenever an auditor assigns or updates a CAPA task in your department.",
+            Date = "Jul 19, 2026",
+            Author = "Quality Team",
+            Category = "Feature Release",
+            ReadTime = "3 min read",
+            Image = "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80"
+        }
+    };
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>CCE - Personal Workspace</title>
+
+    <!-- Google Fonts: IBM Plex Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* -------------------------------------------------------------
+           CCE DESIGN SYSTEM (Warm, Human-Centered, Tactile & Informal)
+        ------------------------------------------------------------- */
+        :root {
+            --bg-warm: #F7F5F2;
+            --surface-white: #FFFFFF;
+            --text-charcoal: #232323;
+            --text-stone: #6E6E6E;
+            --border-soft: #E7E3DD;
+            --accent-forest: #3F5F4A;
+            --accent-terracotta: #A8653A;
+            --accent-sand: #EFECE6;
+            --status-green: #2E7D32;
+            --status-green-bg: #E8F5E9;
+            --status-amber: #C67D0A;
+            --status-amber-bg: #FFF8E1;
+
+            --radius-btn: 10px;
+            --radius-card: 14px;
+            --radius-img: 8px;
+            --shadow-subtle: 0 4px 16px rgba(0, 0, 0, 0.04);
+            --transition-fast: 180ms ease-in-out;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            background-color: var(--bg-warm);
+            color: var(--text-charcoal);
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Desktop: 100vh fixed single screen; Mobile: natural scrolling container */
+        @@media (min-width: 993px) {
+            html, body {
+                height: 100%;
+                overflow: hidden; /* Strict desktop single screen */
+            }
+            .cce-viewport {
+                height: 100vh;
+                overflow: hidden;
+            }
+            .cce-main-content {
+                flex: 1;
+                min-height: 0;
+            }
+            .apps-grid-container {
+                overflow-y: auto;
+            }
+        }
+
+        @@media (max-width: 992px) {
+            html, body {
+                height: auto;
+                min-height: 100vh;
+                overflow-y: auto; /* Natural scrolling on mobile & tablet */
+            }
+            .cce-viewport {
+                height: auto;
+                min-height: 100vh;
+            }
+        }
+
+        .cce-viewport {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        /* -------------------------------------------------------------
+           NAVBAR SECTION
+        ------------------------------------------------------------- */
+        .cce-navbar {
+            height: 68px;
+            background-color: var(--surface-white);
+            border-bottom: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            flex-shrink: 0;
+            z-index: 10;
+            position: sticky;
+            top: 0;
+        }
+
+        .nav-brand-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand-text {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: var(--text-charcoal);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-divider {
+            width: 1px;
+            height: 20px;
+            background-color: var(--border-soft);
+        }
+
+        .system-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background-color: var(--status-green-bg);
+            color: var(--status-green);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--status-green);
+        }
+
+        .nav-search-container {
+            position: relative;
+            width: 340px;
+        }
+
+        .nav-search-input {
+            width: 100%;
+            height: 40px;
+            padding: 0 16px 0 40px;
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-btn);
+            background-color: var(--bg-warm);
+            color: var(--text-charcoal);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color var(--transition-fast), background-color var(--transition-fast);
+        }
+
+        .nav-search-input:focus {
+            border-color: var(--text-charcoal);
+            background-color: var(--surface-white);
+        }
+
+        .nav-search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-stone);
+            display: flex;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .nav-actions-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .greeting-pill {
+            font-size: 13px;
+            color: var(--text-stone);
+            font-weight: 400;
+        }
+
+        .btn-icon-nav {
+            background: var(--surface-white);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-btn);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-charcoal);
+            cursor: pointer;
+            position: relative;
+            transition: background-color var(--transition-fast), transform 100ms;
+        }
+
+        .btn-icon-nav:hover {
+            background-color: var(--bg-warm);
+        }
+        .btn-icon-nav:active {
+            transform: scale(0.96);
+        }
+
+        .nav-notification-badge {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-terracotta);
+            border-radius: 50%;
+            border: 1.5px solid var(--surface-white);
+        }
+
+        .user-profile-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 4px 10px 4px 4px;
+            border-radius: var(--radius-btn);
+            border: 1px solid var(--border-soft);
+            background-color: var(--surface-white);
+            cursor: pointer;
+            transition: background-color var(--transition-fast);
+        }
+
+        .user-profile-badge:hover {
+            background-color: var(--bg-warm);
+        }
+
+        .avatar-box {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background-color: var(--accent-forest);
+            color: var(--surface-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .user-name-text {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-charcoal);
+        }
+
+        /* -------------------------------------------------------------
+           MAIN DASHBOARD LAYOUT
+        ------------------------------------------------------------- */
+        .cce-main-content {
+            display: flex;
+            flex-direction: column;
+            padding: 24px 28px;
+            gap: 20px;
+            max-width: 1320px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Informal Welcome Header */
+        .informal-welcome-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-card);
+            padding: 16px 24px;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .welcome-title-group h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-charcoal);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .welcome-title-group p {
+            font-size: 13px;
+            color: var(--text-stone);
+            margin-top: 2px;
+        }
+
+        .quick-stat-badge {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .stat-val {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-charcoal);
+        }
+
+        .stat-lbl {
+            font-size: 11px;
+            color: var(--text-stone);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* -------------------------------------------------------------
+           NEWS JUMBOTRON (Informal Editorial Hero)
+        ------------------------------------------------------------- */
+        .news-hero-card {
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-card);
+            padding: 20px 24px;
+            box-shadow: var(--shadow-subtle);
+            display: grid;
+            grid-template-columns: 220px 1fr 180px;
+            gap: 24px;
+            align-items: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .hero-img-box {
+            width: 100%;
+            height: 140px;
+            border-radius: var(--radius-img);
+            overflow: hidden;
+            border: 1px solid var(--border-soft);
+            background-color: var(--bg-warm);
+            flex-shrink: 0;
+        }
+
+        .hero-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity var(--transition-fast);
+        }
+
+        .hero-left-content {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .hero-tag-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-tag {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-forest);
+            background-color: #EBF1ED;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .hero-category-badge {
+            font-size: 12px;
+            color: var(--text-stone);
+            background-color: var(--bg-warm);
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .hero-headline {
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1.35;
+            color: var(--text-charcoal);
+            letter-spacing: -0.3px;
+        }
+
+        .hero-snippet {
+            font-size: 14px;
+            color: var(--text-stone);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .hero-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 4px;
+            font-size: 13px;
+            color: var(--text-stone);
+        }
+
+        .hero-meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-right-action {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+            border-left: 1px solid var(--border-soft);
+            padding-left: 24px;
+            gap: 12px;
+        }
+
+        .btn-editorial-primary {
+            background-color: var(--text-charcoal);
+            color: var(--surface-white);
+            border: none;
+            border-radius: var(--radius-btn);
+            padding: 10px 18px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity var(--transition-fast), transform 100ms;
+            text-decoration: none;
+        }
+
+        .btn-editorial-primary:hover {
+            opacity: 0.9;
+        }
+        .btn-editorial-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-editorial-secondary {
+            background-color: var(--surface-white);
+            color: var(--text-charcoal);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-btn);
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color var(--transition-fast);
+        }
+
+        .btn-editorial-secondary:hover {
+            background-color: var(--bg-warm);
+        }
+
+        .news-nav-buttons {
+            display: flex;
+            gap: 6px;
+        }
+
+        /* -------------------------------------------------------------
+           APPLICATION WORKSPACE GRID SECTION
+        ------------------------------------------------------------- */
+        .workspace-section {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .workspace-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .section-title-group {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-charcoal);
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--text-stone);
+        }
+
+        /* Category Filter Tabs with Horizontal Scroll Support */
+        .category-filter-tabs {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--surface-white);
+            padding: 4px;
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-btn);
+            overflow-x: auto;
+            max-width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .category-filter-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-tab {
+            background: none;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--text-stone);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color var(--transition-fast), color var(--transition-fast);
+        }
+
+        .filter-tab.active {
+            background-color: var(--bg-warm);
+            color: var(--text-charcoal);
+            font-weight: 500;
+        }
+
+        /* Application Grid Layout */
+        .apps-grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            padding-right: 2px;
+        }
+
+        .app-card {
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-card);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-subtle);
+            transition: border-color var(--transition-fast), transform 150ms ease;
+            height: 100%;
+        }
+
+        .app-card:hover {
+            border-color: #CDC7BE;
+            transform: translateY(-2px);
+        }
+
+        .app-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .app-icon-wrapper {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-img);
+            border: 1px solid var(--border-soft);
+            background-color: var(--bg-warm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-forest);
+        }
+
+        .app-code-badge {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent-forest);
+            background-color: #EBF1ED;
+            padding: 3px 8px;
+            border-radius: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .app-title-block {
+            margin-bottom: 8px;
+        }
+
+        .app-name {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-charcoal);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .app-fullname {
+            font-size: 12px;
+            color: var(--text-stone);
+            margin-top: 1px;
+        }
+
+        .app-desc {
+            font-size: 13px;
+            color: var(--text-stone);
+            line-height: 1.5;
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .app-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-soft);
+            margin-top: auto;
+        }
+
+        .app-status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .app-status-indicator.status-active {
+            color: var(--status-green);
+        }
+        .app-status-indicator.status-warning {
+            color: var(--status-amber);
+        }
+
+        .status-dot-sm {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: currentColor;
+        }
+
+        .btn-launch-app {
+            background-color: var(--bg-warm);
+            color: var(--text-charcoal);
+            border: 1px solid var(--border-soft);
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color var(--transition-fast), border-color var(--transition-fast);
+        }
+
+        .btn-launch-app:hover {
+            background-color: var(--text-charcoal);
+            color: var(--surface-white);
+            border-color: var(--text-charcoal);
+        }
+
+        /* -------------------------------------------------------------
+           PUSH NOTIFICATION TOAST
+        ------------------------------------------------------------- */
+        .push-notification-toast {
+            position: fixed;
+            bottom: 56px;
+            right: 24px;
+            width: 360px;
+            max-width: calc(100vw - 48px);
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-card);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            padding: 16px 20px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transform: translateY(120%);
+            opacity: 0;
+            transition: transform 250ms ease, opacity 250ms ease;
+        }
+
+        .push-notification-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .toast-badge-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast-tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent-forest);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .toast-time {
+            font-size: 11px;
+            color: var(--text-stone);
+        }
+
+        .btn-toast-close {
+            background: none;
+            border: none;
+            color: var(--text-stone);
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .toast-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-charcoal);
+            line-height: 1.3;
+        }
+
+        .toast-message {
+            font-size: 12px;
+            color: var(--text-stone);
+            line-height: 1.4;
+        }
+
+        .toast-action-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        /* -------------------------------------------------------------
+           MODALS
+        ------------------------------------------------------------- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(35, 35, 35, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            padding: 16px;
+            transition: opacity 200ms ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .editorial-modal-box {
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-card);
+            width: 600px;
+            max-width: 100%;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .modal-header-bar {
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-charcoal);
+        }
+
+        .modal-close-btn {
+            background: none;
+            border: none;
+            color: var(--text-stone);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-body-content {
+            padding: 22px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .modal-footer-bar {
+            padding: 16px 22px;
+            border-top: 1px solid var(--border-soft);
+            background-color: var(--bg-warm);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        /* -------------------------------------------------------------
+           FOOTER
+        ------------------------------------------------------------- */
+        .cce-footer {
+            height: 48px;
+            background-color: var(--surface-white);
+            border-top: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            flex-shrink: 0;
+            font-size: 12px;
+            color: var(--text-stone);
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .footer-link {
+            color: var(--text-stone);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-link:hover {
+            color: var(--text-charcoal);
+            text-decoration: underline;
+        }
+
+        .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* -------------------------------------------------------------
+           MOBILE & TABLET RESPONSIVE STYLES
+        ------------------------------------------------------------- */
+        @@media (max-width: 992px) {
+            .cce-navbar {
+                padding: 0 20px;
+                height: auto;
+                min-height: 64px;
+                flex-wrap: wrap;
+                gap: 12px;
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+
+            .nav-search-container {
+                order: 3;
+                width: 100%;
+            }
+
+            .cce-main-content {
+                padding: 16px;
+                gap: 16px;
+            }
+
+            .news-hero-card {
+                grid-template-columns: 1fr;
+                gap: 16px;
+                padding: 20px;
+            }
+
+            .hero-img-box {
+                height: 180px;
+            }
+
+            .hero-right-action {
+                border-left: none;
+                border-top: 1px solid var(--border-soft);
+                padding-left: 0;
+                padding-top: 16px;
+                align-items: stretch;
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .apps-grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .informal-welcome-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .quick-stat-badge {
+                width: 100%;
+                justify-content: flex-start;
+                gap: 24px;
+                border-top: 1px solid var(--border-soft);
+                padding-top: 10px;
+            }
+
+            .stat-item {
+                align-items: flex-start;
+            }
+        }
+
+        @@media (max-width: 640px) {
+            .cce-navbar {
+                padding: 10px 14px;
+            }
+
+            .brand-text {
+                font-size: 20px;
+            }
+
+            .system-status-pill {
+                display: none;
+            }
+
+            .greeting-pill {
+                display: none;
+            }
+
+            .user-name-text {
+                display: none;
+            }
+
+            .apps-grid-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cce-footer {
+                flex-direction: column;
+                height: auto;
+                padding: 12px 16px;
+                gap: 8px;
+                align-items: flex-start;
+            }
+
+            .hero-headline {
+                font-size: 19px;
+            }
+
+            .hero-meta-row {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .hero-right-action {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .news-nav-buttons {
+                justify-content: center;
+            }
+
+            .push-notification-toast {
+                right: 14px;
+                bottom: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cce-viewport">
+
+        <!-- NAVBAR SECTION -->
+        <header class="cce-navbar">
+            <div class="nav-brand-group">
+                <a href="/Mockup/Four" class="brand-text">
+                    CCE
+                </a>
+                <div class="brand-divider"></div>
+                <div class="system-status-pill">
+                    <span class="status-dot"></span>
+                    <span>All Systems Operational</span>
+                </div>
+            </div>
+
+            <!-- Search Field -->
+            <div class="nav-search-container">
+                <span class="nav-search-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </span>
+                <input type="text" id="appSearchInput" class="nav-search-input" placeholder="Search worktools (e.g. eRA, FiMO, Quality)..." />
+            </div>
+
+            <!-- Navbar Quick Actions & User Profile -->
+            <div class="nav-actions-group">
+                <div class="greeting-pill" id="navDateDisplay">
+                    Tue, Jul 21
+                </div>
+
+                <button class="btn-icon-nav" id="btnPushTrigger" title="Simulate Push Notification">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span class="nav-notification-badge"></span>
+                </button>
+
+                <div class="user-profile-badge" id="userProfileBtn" title="User Settings">
+                    <div class="avatar-box">AR</div>
+                    <span class="user-name-text">Alex Rivera</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-stone);"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN DASHBOARD CONTENT -->
+        <main class="cce-main-content">
+
+            <!-- INFORMAL WELCOME GREETING BAR -->
+            <section class="informal-welcome-bar">
+                <div class="welcome-title-group">
+                    <h2>Good morning, Alex</h2>
+                    <p>Here’s what’s happening across CCE enterprise systems today.</p>
+                </div>
+                <div class="quick-stat-badge">
+                    <div class="stat-item">
+                        <span class="stat-val">6 / 6</span>
+                        <span class="stat-lbl">Active Tools</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-val">3</span>
+                        <span class="stat-lbl">New Updates</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NEWS JUMBOTRON HERO (Informal Editorial Card) -->
+            <section class="news-hero-card" id="heroNewsCard">
+                <div class="hero-img-box">
+                    <img src="/images/news-hero.png" id="heroNewsImg" alt="News Image" />
+                </div>
+                <div class="hero-left-content">
+                    <div class="hero-tag-row">
+                        <span class="hero-tag" id="heroTag">Good to Know</span>
+                        <span class="hero-category-badge" id="heroCategory">System Update</span>
+                    </div>
+                    <h1 class="hero-headline" id="heroTitle">
+                        Simplified Regulatory Submission Protocol is Now Live across CCE
+                    </h1>
+                    <p class="hero-snippet" id="heroSnippet">
+                        We've upgraded eRA v4.2 to streamline your global filings! Say goodbye to complex multi-step validations—the new interface guides you step-by-step.
+                    </p>
+                    <div class="hero-meta-row">
+                        <span class="hero-meta-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <span id="heroDate">Today, 9:30 AM</span>
+                        </span>
+                        <span class="hero-meta-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <span id="heroAuthor">Tech Governance Team</span>
+                        </span>
+                        <span class="hero-meta-item">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            <span id="heroReadTime">2 min read</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="hero-right-action">
+                    <button class="btn-editorial-primary" id="btnReadNewsModal">
+                        Read Story 
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                    
+                    <div class="news-nav-buttons">
+                        <button class="btn-editorial-secondary" id="btnPrevNews" title="Previous Story">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                        </button>
+                        <span style="font-size: 12px; color: var(--text-stone); align-self: center;" id="newsIndexText">1 / 3</span>
+                        <button class="btn-editorial-secondary" id="btnNextNews" title="Next Story">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- APPLICATION WORKSPACE SECTION -->
+            <section class="workspace-section">
+                <div class="workspace-header-bar">
+                    <div class="section-title-group">
+                        <h2 class="section-title">Your Worktools</h2>
+                        <span class="section-subtitle" id="appCountText">6 Applications</span>
+                    </div>
+
+                    <!-- Category Tabs (Horizontal Scrollable on Mobile) -->
+                    <div class="category-filter-tabs">
+                        <button class="filter-tab active" data-category="all">All Tools</button>
+                        <button class="filter-tab" data-category="reg">Quality & Regulatory</button>
+                        <button class="filter-tab" data-category="finance">Finance</button>
+                        <button class="filter-tab" data-category="ops">Operations</button>
+                        <button class="filter-tab" data-category="hr">HR & Intranet</button>
+                    </div>
+                </div>
+
+                <!-- Applications Grid -->
+                <div class="apps-grid-container" id="appsGrid">
+                    @foreach (var app in apps)
+                    {
+                        <div class="app-card" data-key="@app.Key" data-category="@app.Category" data-name="@app.Name @app.FullName @app.Code">
+                            <div>
+                                <div class="app-card-header">
+                                    <div class="app-icon-wrapper">
+                                        @Html.Raw(app.SvgIcon)
+                                    </div>
+                                    <span class="app-code-badge">@app.Tag</span>
+                                </div>
+                                <div class="app-title-block">
+                                    <h3 class="app-name">@app.Name</h3>
+                                    <div class="app-fullname">@app.FullName</div>
+                                </div>
+                                <p class="app-desc">@app.Desc</p>
+                            </div>
+
+                            <div class="app-card-footer">
+                                <div class="app-status-indicator @app.StatusClass">
+                                    <span class="status-dot-sm"></span>
+                                    <span>@app.Status</span>
+                                </div>
+                                <button class="btn-launch-app btn-open-app-modal" 
+                                        data-name="@app.Name" 
+                                        data-fullname="@app.FullName"
+                                        data-code="@app.Code"
+                                        data-status="@app.Status"
+                                        data-users="@app.Users"
+                                        data-version="@app.Version"
+                                        data-desc="@app.Desc">
+                                    Open 
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER SECTION -->
+        <footer class="cce-footer">
+            <div class="footer-left">
+                <span>CCE Internal Workspace</span>
+                <span>&bull;</span>
+                <a href="#" class="footer-link" id="linkGovernance">Security Policy</a>
+                <span>&bull;</span>
+                <a href="#" class="footer-link" id="linkHelp">Tech Support</a>
+            </div>
+            <div class="footer-right">
+                <span>Latency: <strong style="color: var(--text-charcoal);">14ms</strong></span>
+                <span>&bull;</span>
+                <span>Version: <strong>v4.2.0</strong></span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- PUSH NOTIFICATION TOAST -->
+    <div class="push-notification-toast" id="pushNotificationToast">
+        <div class="toast-header-row">
+            <div class="toast-badge-group">
+                <span class="toast-tag">New Announcement</span>
+                <span class="toast-time">Just now</span>
+            </div>
+            <button class="btn-toast-close" id="btnDismissToast" title="Close">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="toast-title" id="toastTitle">Hey Alex! Here's a quick update</div>
+        <div class="toast-message" id="toastMessage">
+            Q3 Regulatory compliance protocols have been simplified. Click below to read the story.
+        </div>
+        <div class="toast-action-row">
+            <button class="btn-editorial-secondary" style="padding: 4px 10px; font-size: 12px;" id="btnToastDismiss">Dismiss</button>
+            <button class="btn-editorial-primary" style="padding: 4px 12px; font-size: 12px;" id="btnToastRead">Read Story</button>
+        </div>
+    </div>
+
+    <!-- NEWS READER MODAL -->
+    <div class="modal-overlay" id="newsModalOverlay">
+        <div class="editorial-modal-box">
+            <div class="modal-header-bar">
+                <div>
+                    <span style="font-size: 11px; font-weight: 600; color: var(--accent-forest);" id="modalNewsTag">Good to Know</span>
+                    <h3 class="modal-title" id="modalNewsTitle">News Title</h3>
+                </div>
+                <button class="modal-close-btn" id="btnCloseNewsModal" title="Close">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body-content">
+                <div style="font-size: 13px; color: var(--text-stone); border-bottom: 1px solid var(--border-soft); padding-bottom: 12px;">
+                    <span id="modalNewsAuthor">Tech Governance Team</span> &bull; <span id="modalNewsDate">Today</span>
+                </div>
+                <p id="modalNewsBody" style="font-size: 15px; color: var(--text-charcoal); line-height: 1.7;">
+                    Full news story content rendered here.
+                </p>
+            </div>
+            <div class="modal-footer-bar">
+                <button class="btn-editorial-secondary" id="btnCloseNewsModalBottom">Close Reader</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- APPLICATION LAUNCH MODAL -->
+    <div class="modal-overlay" id="appModalOverlay">
+        <div class="editorial-modal-box" style="width: 500px;">
+            <div class="modal-header-bar">
+                <div>
+                    <span class="app-code-badge" id="modalAppCode">REG-01</span>
+                    <h3 class="modal-title" id="modalAppName" style="margin-top: 4px;">eRA</h3>
+                </div>
+                <button class="modal-close-btn" id="btnCloseAppModal" title="Close">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body-content">
+                <div style="font-size: 13px; font-weight: 500; color: var(--text-stone);" id="modalAppFullName">
+                    Regulatory & Submissions Hub
+                </div>
+                <p style="font-size: 14px; color: var(--text-charcoal); line-height: 1.6;" id="modalAppDesc">
+                    Description content.
+                </p>
+                
+                <div style="background-color: var(--bg-warm); padding: 14px; border-radius: var(--radius-btn); border: 1px solid var(--border-soft); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px;">
+                    <div>
+                        <div style="color: var(--text-stone); font-size: 11px;">STATUS</div>
+                        <div style="font-weight: 600; color: var(--status-green);" id="modalAppStatus">All Good</div>
+                    </div>
+                    <div>
+                        <div style="color: var(--text-stone); font-size: 11px;">VERSION</div>
+                        <div style="font-weight: 500;" id="modalAppVersion">v4.2.1</div>
+                    </div>
+                    <div>
+                        <div style="color: var(--text-stone); font-size: 11px;">ACTIVE MEMBERS</div>
+                        <div style="font-weight: 500;" id="modalAppUsers">340 team members</div>
+                    </div>
+                    <div>
+                        <div style="color: var(--text-stone); font-size: 11px;">SECURITY</div>
+                        <div style="font-weight: 500;">SSO Protected</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer-bar">
+                <button class="btn-editorial-secondary" id="btnCloseAppModalBottom">Cancel</button>
+                <button class="btn-editorial-primary" id="btnConfirmLaunchApp">
+                    Open Workspace 
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT CONTROLLER -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Raw JSON datasets
+            const newsData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(newsList));
+            let currentNewsIndex = 0;
+
+            // DOM Elements - News Hero
+            const heroNewsImg = document.getElementById('heroNewsImg');
+            const heroTag = document.getElementById('heroTag');
+            const heroCategory = document.getElementById('heroCategory');
+            const heroTitle = document.getElementById('heroTitle');
+            const heroSnippet = document.getElementById('heroSnippet');
+            const heroDate = document.getElementById('heroDate');
+            const heroAuthor = document.getElementById('heroAuthor');
+            const heroReadTime = document.getElementById('heroReadTime');
+            const newsIndexText = document.getElementById('newsIndexText');
+
+            const btnPrevNews = document.getElementById('btnPrevNews');
+            const btnNextNews = document.getElementById('btnNextNews');
+            const btnReadNewsModal = document.getElementById('btnReadNewsModal');
+
+            // News Reader Modal
+            const newsModalOverlay = document.getElementById('newsModalOverlay');
+            const modalNewsTag = document.getElementById('modalNewsTag');
+            const modalNewsTitle = document.getElementById('modalNewsTitle');
+            const modalNewsAuthor = document.getElementById('modalNewsAuthor');
+            const modalNewsDate = document.getElementById('modalNewsDate');
+            const modalNewsBody = document.getElementById('modalNewsBody');
+            const btnCloseNewsModal = document.getElementById('btnCloseNewsModal');
+            const btnCloseNewsModalBottom = document.getElementById('btnCloseNewsModalBottom');
+
+            // Render Hero News
+            function renderHeroNews(index) {
+                const item = newsData[index];
+                if (!item) return;
+
+                if (heroNewsImg && item.Image) {
+                    heroNewsImg.src = item.Image;
+                }
+                heroTag.textContent = item.Tag;
+                heroCategory.textContent = item.Category;
+                heroTitle.textContent = item.Title;
+                heroSnippet.textContent = item.Snippet;
+                heroDate.textContent = item.Date;
+                heroAuthor.textContent = item.Author;
+                heroReadTime.textContent = item.ReadTime;
+                newsIndexText.textContent = `${index + 1} / ${newsData.length}`;
+            }
+
+            btnPrevNews.addEventListener('click', function () {
+                currentNewsIndex = (currentNewsIndex - 1 + newsData.length) % newsData.length;
+                renderHeroNews(currentNewsIndex);
+            });
+
+            btnNextNews.addEventListener('click', function () {
+                currentNewsIndex = (currentNewsIndex + 1) % newsData.length;
+                renderHeroNews(currentNewsIndex);
+            });
+
+            btnReadNewsModal.addEventListener('click', function () {
+                const item = newsData[currentNewsIndex];
+                modalNewsTag.textContent = item.Tag;
+                modalNewsTitle.textContent = item.Title;
+                modalNewsAuthor.textContent = item.Author;
+                modalNewsDate.textContent = item.Date;
+                modalNewsBody.textContent = item.Snippet + " " + 
+                    "This update is part of CCE's ongoing effort to make internal tools easier and friendlier to use every day. If you have questions or feedback, reach out to your team lead!";
+                newsModalOverlay.classList.add('active');
+            });
+
+            [btnCloseNewsModal, btnCloseNewsModalBottom].forEach(btn => {
+                btn.addEventListener('click', () => newsModalOverlay.classList.remove('active'));
+            });
+
+            // Push Notification Toast Controls
+            const pushToast = document.getElementById('pushNotificationToast');
+            const btnPushTrigger = document.getElementById('btnPushTrigger');
+            const btnDismissToast = document.getElementById('btnDismissToast');
+            const btnToastDismiss = document.getElementById('btnToastDismiss');
+            const btnToastRead = document.getElementById('btnToastRead');
+
+            function showPushNotification(title, msg) {
+                if (title) document.getElementById('toastTitle').textContent = title;
+                if (msg) document.getElementById('toastMessage').textContent = msg;
+                pushToast.classList.add('show');
+            }
+
+            function hidePushNotification() {
+                pushToast.classList.remove('show');
+            }
+
+            btnPushTrigger.addEventListener('click', function () {
+                showPushNotification('Hey Alex!', 'Simplified regulatory submission guidelines are now live across all eRA portals.');
+            });
+
+            [btnDismissToast, btnToastDismiss].forEach(b => b.addEventListener('click', hidePushNotification));
+
+            btnToastRead.addEventListener('click', function () {
+                hidePushNotification();
+                btnReadNewsModal.click();
+            });
+
+            // Automatic push notification demo after 2.5s
+            setTimeout(function () {
+                showPushNotification('Welcome back!', 'All 6 core CCE worktools are up and running smoothly.');
+            }, 2500);
+
+            // Category Filtering for Applications
+            const filterTabs = document.querySelectorAll('.filter-tab');
+            const appCards = document.querySelectorAll('.app-card');
+            const appCountText = document.getElementById('appCountText');
+
+            filterTabs.forEach(tab => {
+                tab.addEventListener('click', function () {
+                    filterTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const category = this.getAttribute('data-category');
+                    let visibleCount = 0;
+
+                    appCards.forEach(card => {
+                        const cardCat = card.getAttribute('data-category');
+                        if (category === 'all' || cardCat === category) {
+                            card.style.display = 'flex';
+                            visibleCount++;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+
+                    appCountText.textContent = `${visibleCount} Application${visibleCount !== 1 ? 's' : ''}`;
+                });
+            });
+
+            // App Search Input Filter
+            const appSearchInput = document.getElementById('appSearchInput');
+            appSearchInput.addEventListener('input', function () {
+                const query = this.value.toLowerCase().trim();
+                let visibleCount = 0;
+
+                appCards.forEach(card => {
+                    const searchData = card.getAttribute('data-name').toLowerCase();
+                    if (searchData.includes(query)) {
+                        card.style.display = 'flex';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                appCountText.textContent = `${visibleCount} Application${visibleCount !== 1 ? 's' : ''}`;
+            });
+
+            // App Launch Modal
+            const appModalOverlay = document.getElementById('appModalOverlay');
+            const modalAppCode = document.getElementById('modalAppCode');
+            const modalAppName = document.getElementById('modalAppName');
+            const modalAppFullName = document.getElementById('modalAppFullName');
+            const modalAppDesc = document.getElementById('modalAppDesc');
+            const modalAppStatus = document.getElementById('modalAppStatus');
+            const modalAppVersion = document.getElementById('modalAppVersion');
+            const modalAppUsers = document.getElementById('modalAppUsers');
+            const btnCloseAppModal = document.getElementById('btnCloseAppModal');
+            const btnCloseAppModalBottom = document.getElementById('btnCloseAppModalBottom');
+            const btnConfirmLaunchApp = document.getElementById('btnConfirmLaunchApp');
+
+            document.querySelectorAll('.btn-open-app-modal').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    modalAppCode.textContent = this.getAttribute('data-code');
+                    modalAppName.textContent = this.getAttribute('data-name');
+                    modalAppFullName.textContent = this.getAttribute('data-fullname');
+                    modalAppDesc.textContent = this.getAttribute('data-desc');
+                    modalAppStatus.textContent = this.getAttribute('data-status');
+                    modalAppVersion.textContent = this.getAttribute('data-version');
+                    modalAppUsers.textContent = this.getAttribute('data-users');
+                    appModalOverlay.classList.add('active');
+                });
+            });
+
+            [btnCloseAppModal, btnCloseAppModalBottom].forEach(b => b.addEventListener('click', () => appModalOverlay.classList.remove('active')));
+
+            btnConfirmLaunchApp.addEventListener('click', function () {
+                alert(`Opening ${modalAppName.textContent}...`);
+                appModalOverlay.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1030 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "CCE";
+
+    // Featured news items for the jumbotron carousel (dummy online imagery)
+    var news = new[]
+    {
+        new {
+            Tag = "Announcement",
+            Title = "Simplified regulatory submissions are now live across CCE",
+            Snippet = "The updated eRA workspace guides your global filings step by step, replacing the old multi-stage validation flow.",
+            Date = "July 21, 2026",
+            Author = "Tech Governance Team",
+            Image = "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80"
+        },
+        new {
+            Tag = "Maintenance",
+            Title = "FiMO finance ledger maintenance this Saturday",
+            Snippet = "A brief three-hour window is scheduled for database optimization. View-only access remains available throughout.",
+            Date = "July 20, 2026",
+            Author = "Infrastructure Team",
+            Image = "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80"
+        },
+        new {
+            Tag = "New feature",
+            Title = "Real-time CAPA alerts arrive in the eQara dashboard",
+            Snippet = "Receive an instant notification the moment an auditor assigns or updates a task in your department.",
+            Date = "July 19, 2026",
+            Author = "Quality Team",
+            Image = "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80"
+        }
+    };
+
+    // Five enterprise applications — name and logo only
+    var apps = new[]
+    {
+        new {
+            Name = "eRA",
+            Caption = "Regulatory & submissions hub",
+            Logo = @"<svg width=""26"" height=""26"" viewBox=""0 0 24 24"" fill=""none"" stroke=""currentColor"" stroke-width=""1.6"" stroke-linecap=""round"" stroke-linejoin=""round""><path d=""M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z""/><polyline points=""14 2 14 8 20 8""/><path d=""M9 15l2 2 4-4""/></svg>"
+        },
+        new {
+            Name = "eQara",
+            Caption = "Quality & risk audit",
+            Logo = @"<svg width=""26"" height=""26"" viewBox=""0 0 24 24"" fill=""none"" stroke=""currentColor"" stroke-width=""1.6"" stroke-linecap=""round"" stroke-linejoin=""round""><path d=""M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z""/><polyline points=""9 12 11 14 15 10""/></svg>"
+        },
+        new {
+            Name = "FiMO",
+            Caption = "Finance & expense hub",
+            Logo = @"<svg width=""26"" height=""26"" viewBox=""0 0 24 24"" fill=""none"" stroke=""currentColor"" stroke-width=""1.6"" stroke-linecap=""round"" stroke-linejoin=""round""><rect x=""2"" y=""4"" width=""20"" height=""16"" rx=""2""/><line x1=""2"" y1=""10"" x2=""22"" y2=""10""/></svg>"
+        },
+        new {
+            Name = "ePortal",
+            Caption = "Team intranet & HR",
+            Logo = @"<svg width=""26"" height=""26"" viewBox=""0 0 24 24"" fill=""none"" stroke=""currentColor"" stroke-width=""1.6"" stroke-linecap=""round"" stroke-linejoin=""round""><path d=""M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2""/><circle cx=""9"" cy=""7"" r=""4""/><path d=""M23 21v-2a4 4 0 0 0-3-3.87""/><path d=""M16 3.13a4 4 0 0 1 0 7.75""/></svg>"
+        },
+        new {
+            Name = "ePortal MLI",
+            Caption = "Manufacturing & logistics",
+            Logo = @"<svg width=""26"" height=""26"" viewBox=""0 0 24 24"" fill=""none"" stroke=""currentColor"" stroke-width=""1.6"" stroke-linecap=""round"" stroke-linejoin=""round""><rect x=""1"" y=""3"" width=""15"" height=""13""/><polygon points=""16 8 20 8 23 11 23 16 16 16 16 8""/><circle cx=""5.5"" cy=""18.5"" r=""2.5""/><circle cx=""18.5"" cy=""18.5"" r=""2.5""/></svg>"
+        }
+    };
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CCE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* -------------------------------------------------------------
+           CCE — Minimal editorial landing page
+           Warm neutrals, one accent, no gradients, no emoji.
+        ------------------------------------------------------------- */
+        :root {
+            --bg-warm: #F7F5F2;
+            --surface-white: #FFFFFF;
+            --text-charcoal: #232323;
+            --text-stone: #6E6E6E;
+            --border-soft: #E7E3DD;
+            --accent-forest: #3F5F4A;
+
+            --radius-btn: 8px;
+            --radius-card: 12px;
+            --radius-img: 6px;
+            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.04);
+            --transition-fast: 200ms ease;
+            --max-width: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-warm);
+            color: var(--text-charcoal);
+            font-family: 'IBM Plex Sans', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* -------------------------------------------------------------
+           NAVBAR
+        ------------------------------------------------------------- */
+        .navbar {
+            background-color: var(--surface-white);
+            border-bottom: 1px solid var(--border-soft);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .navbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: var(--text-charcoal);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            color: var(--text-stone);
+            transition: color var(--transition-fast);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-charcoal);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: var(--radius-btn);
+            padding: 10px 18px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: opacity var(--transition-fast), background-color var(--transition-fast);
+        }
+
+        .btn-primary {
+            background-color: var(--text-charcoal);
+            color: var(--surface-white);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background-color: var(--surface-white);
+            color: var(--text-charcoal);
+            border-color: var(--border-soft);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-warm);
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-charcoal);
+            cursor: pointer;
+        }
+
+        /* -------------------------------------------------------------
+           NEWS JUMBOTRON
+        ------------------------------------------------------------- */
+        .jumbotron {
+            padding: 88px 0 96px;
+        }
+
+        .jumbotron-grid {
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .jumbo-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: var(--accent-forest);
+            margin-bottom: 20px;
+        }
+
+        .jumbo-eyebrow::before {
+            content: "";
+            width: 24px;
+            height: 1px;
+            background-color: var(--accent-forest);
+        }
+
+        .jumbo-title {
+            font-size: 44px;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+            margin-bottom: 20px;
+        }
+
+        .jumbo-snippet {
+            font-size: 18px;
+            color: var(--text-stone);
+            margin-bottom: 28px;
+            max-width: 46ch;
+        }
+
+        .jumbo-meta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 14px;
+            color: var(--text-stone);
+            margin-bottom: 32px;
+        }
+
+        .jumbo-meta .dot {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background-color: var(--text-stone);
+        }
+
+        .jumbo-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .jumbo-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 8px;
+        }
+
+        .jumbo-nav-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-btn);
+            color: var(--text-charcoal);
+            cursor: pointer;
+            transition: background-color var(--transition-fast);
+        }
+
+        .jumbo-nav-btn:hover {
+            background-color: var(--bg-warm);
+        }
+
+        .jumbo-index {
+            font-size: 14px;
+            color: var(--text-stone);
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .jumbo-figure {
+            position: relative;
+            border-radius: var(--radius-img);
+            overflow: hidden;
+            border: 1px solid var(--border-soft);
+            aspect-ratio: 3 / 2;
+            background-color: var(--surface-white);
+        }
+
+        .jumbo-figure img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity var(--transition-fast);
+        }
+
+        .jumbo-figure figcaption {
+            position: absolute;
+            left: 16px;
+            bottom: 16px;
+            background-color: var(--surface-white);
+            color: var(--text-charcoal);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-btn);
+            border: 1px solid var(--border-soft);
+        }
+
+        /* -------------------------------------------------------------
+           APPLICATIONS
+        ------------------------------------------------------------- */
+        .apps {
+            padding: 72px 0 96px;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .section-head {
+            margin-bottom: 44px;
+            max-width: 640px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: -0.4px;
+            margin-bottom: 12px;
+        }
+
+        .section-lead {
+            font-size: 17px;
+            color: var(--text-stone);
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+
+        .app-card {
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-card);
+            padding: 28px 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 18px;
+            box-shadow: var(--shadow-subtle);
+            transition: border-color var(--transition-fast), transform var(--transition-fast);
+        }
+
+        .app-card:hover {
+            border-color: #CDC7BE;
+            transform: translateY(-3px);
+        }
+
+        .app-logo {
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-img);
+            border: 1px solid var(--border-soft);
+            background-color: var(--bg-warm);
+            color: var(--accent-forest);
+        }
+
+        .app-name {
+            font-size: 19px;
+            font-weight: 600;
+            color: var(--text-charcoal);
+        }
+
+        .app-caption {
+            font-size: 14px;
+            color: var(--text-stone);
+            line-height: 1.5;
+            margin-top: 2px;
+        }
+
+        /* -------------------------------------------------------------
+           FOOTER
+        ------------------------------------------------------------- */
+        .footer {
+            background-color: var(--surface-white);
+            border-top: 1px solid var(--border-soft);
+            padding: 56px 0 32px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .footer-brand .brand {
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .footer-about {
+            font-size: 15px;
+            color: var(--text-stone);
+            max-width: 34ch;
+        }
+
+        .footer-col h4 {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: var(--text-charcoal);
+            margin-bottom: 16px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-col a {
+            font-size: 15px;
+            color: var(--text-stone);
+            transition: color var(--transition-fast);
+        }
+
+        .footer-col a:hover {
+            color: var(--text-charcoal);
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 24px;
+            font-size: 14px;
+            color: var(--text-stone);
+        }
+
+        /* -------------------------------------------------------------
+           PUSH NOTIFICATION TOAST
+        ------------------------------------------------------------- */
+        .toast {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            width: 360px;
+            max-width: calc(100vw - 48px);
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-card);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            padding: 18px 20px;
+            z-index: 40;
+            cursor: pointer;
+            transform: translateY(140%);
+            opacity: 0;
+            transition: transform var(--transition-fast), opacity var(--transition-fast), border-color var(--transition-fast);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast:hover {
+            border-color: #CDC7BE;
+        }
+
+        .toast-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .toast-tag {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: var(--accent-forest);
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: var(--text-stone);
+            cursor: pointer;
+            display: flex;
+            padding: 2px;
+            border-radius: 4px;
+            transition: color var(--transition-fast);
+        }
+
+        .toast-close:hover {
+            color: var(--text-charcoal);
+        }
+
+        .toast-title {
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.35;
+            color: var(--text-charcoal);
+            margin-bottom: 8px;
+        }
+
+        .toast-foot {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-stone);
+        }
+
+        /* -------------------------------------------------------------
+           NEWS POPUP MODAL
+        ------------------------------------------------------------- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(35, 35, 35, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            z-index: 50;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-fast);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background-color: var(--surface-white);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-card);
+            width: 560px;
+            max-width: 100%;
+            max-height: 88vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-figure {
+            width: 100%;
+            height: 220px;
+            border-bottom: 1px solid var(--border-soft);
+            background-color: var(--bg-warm);
+        }
+
+        .modal-figure img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .modal-body {
+            padding: 28px;
+            overflow-y: auto;
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .modal-eyebrow {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: var(--accent-forest);
+        }
+
+        .modal-title {
+            font-size: 26px;
+            font-weight: 600;
+            line-height: 1.25;
+            letter-spacing: -0.4px;
+            margin-top: 6px;
+        }
+
+        .modal-close {
+            background: none;
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-btn);
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-charcoal);
+            cursor: pointer;
+            transition: background-color var(--transition-fast);
+        }
+
+        .modal-close:hover {
+            background-color: var(--bg-warm);
+        }
+
+        .modal-meta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 14px;
+            color: var(--text-stone);
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .modal-meta .dot {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background-color: var(--text-stone);
+        }
+
+        .modal-text {
+            font-size: 17px;
+            color: var(--text-charcoal);
+            line-height: 1.7;
+        }
+
+        /* -------------------------------------------------------------
+           RESPONSIVE
+        ------------------------------------------------------------- */
+        @@media (max-width: 992px) {
+            .jumbotron-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .jumbo-figure {
+                order: -1;
+            }
+
+            .apps-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+        }
+
+        @@media (max-width: 640px) {
+            body {
+                font-size: 16px;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .jumbo-title {
+                font-size: 32px;
+            }
+
+            .jumbotron {
+                padding: 56px 0 64px;
+            }
+
+            .apps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .jumbo-actions {
+                flex-wrap: wrap;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .toast {
+                right: 16px;
+                bottom: 16px;
+            }
+
+            .modal-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="/Mockup/Five" class="brand">CCE</a>
+            <nav class="nav-links">
+                <a href="#news">News</a>
+                <a href="#apps">Applications</a>
+                <a href="#support">Support</a>
+                <a href="#" class="btn btn-primary">Sign in</a>
+            </nav>
+            <button class="nav-toggle" title="Menu" aria-label="Open menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- NEWS JUMBOTRON -->
+    <section class="jumbotron" id="news">
+        <div class="container jumbotron-grid">
+            <div class="jumbo-text">
+                <span class="jumbo-eyebrow" id="jumboTag">Announcement</span>
+                <h1 class="jumbo-title" id="jumboTitle">
+                    Simplified regulatory submissions are now live across CCE
+                </h1>
+                <p class="jumbo-snippet" id="jumboSnippet">
+                    The updated eRA workspace guides your global filings step by step, replacing the old multi-stage validation flow.
+                </p>
+                <div class="jumbo-meta">
+                    <span id="jumboAuthor">Tech Governance Team</span>
+                    <span class="dot"></span>
+                    <span id="jumboDate">July 21, 2026</span>
+                </div>
+                <div class="jumbo-actions">
+                    <a href="#" class="btn btn-primary">
+                        Read story
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                    <div class="jumbo-nav">
+                        <button class="jumbo-nav-btn" id="jumboPrev" title="Previous">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                        </button>
+                        <span class="jumbo-index" id="jumboIndex">1 / 3</span>
+                        <button class="jumbo-nav-btn" id="jumboNext" title="Next">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <figure class="jumbo-figure">
+                <img src="@news[0].Image" id="jumboImage" alt="Featured news" />
+                <figcaption id="jumboCaption">Announcement</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- APPLICATIONS -->
+    <section class="apps" id="apps">
+        <div class="container">
+            <div class="section-head">
+                <h2 class="section-title">Applications</h2>
+                <p class="section-lead">Five core worktools, connected under a single CCE sign-in.</p>
+            </div>
+            <div class="apps-grid">
+                @foreach (var app in apps)
+                {
+                    <a href="#" class="app-card">
+                        <span class="app-logo">@Html.Raw(app.Logo)</span>
+                        <div>
+                            <div class="app-name">@app.Name</div>
+                            <div class="app-caption">@app.Caption</div>
+                        </div>
+                    </a>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="support">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="/Mockup/Five" class="brand">CCE</a>
+                    <p class="footer-about">
+                        A quiet, connected workspace for regulatory, quality, finance, and operations teams.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Applications</h4>
+                    <ul>
+                        <li><a href="#apps">eRA</a></li>
+                        <li><a href="#apps">eQara</a></li>
+                        <li><a href="#apps">FiMO</a></li>
+                        <li><a href="#apps">ePortal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#news">News</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Governance</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help center</a></li>
+                        <li><a href="#">Security policy</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 CCE Internal Workspace</span>
+                <span>All systems operational</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PUSH NOTIFICATION TOAST -->
+    <div class="toast" id="newsToast" role="alert">
+        <div class="toast-head">
+            <span class="toast-tag" id="toastTag">New feature</span>
+            <button class="toast-close" id="toastClose" title="Dismiss" aria-label="Dismiss">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="toast-title" id="toastTitle">Real-time CAPA alerts arrive in the eQara dashboard</div>
+        <div class="toast-foot">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Just now &middot; Tap to read</span>
+        </div>
+    </div>
+
+    <!-- NEWS POPUP MODAL -->
+    <div class="modal-overlay" id="newsModalOverlay">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-figure">
+                <img src="@news[0].Image" id="modalImage" alt="News image" />
+            </div>
+            <div class="modal-body">
+                <div class="modal-head">
+                    <div>
+                        <span class="modal-eyebrow" id="modalEyebrow">New feature</span>
+                        <h2 class="modal-title" id="modalTitle">News title</h2>
+                    </div>
+                    <button class="modal-close" id="modalClose" title="Close" aria-label="Close">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+                <div class="modal-meta">
+                    <span id="modalAuthor">Author</span>
+                    <span class="dot"></span>
+                    <span id="modalDate">Date</span>
+                </div>
+                <p class="modal-text" id="modalText">News body.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const news = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(news));
+            let index = 0;
+
+            const image = document.getElementById('jumboImage');
+            const caption = document.getElementById('jumboCaption');
+            const tag = document.getElementById('jumboTag');
+            const title = document.getElementById('jumboTitle');
+            const snippet = document.getElementById('jumboSnippet');
+            const author = document.getElementById('jumboAuthor');
+            const date = document.getElementById('jumboDate');
+            const indexText = document.getElementById('jumboIndex');
+
+            function render(i) {
+                const item = news[i];
+                if (!item) return;
+                image.src = item.Image;
+                caption.textContent = item.Tag;
+                tag.textContent = item.Tag;
+                title.textContent = item.Title;
+                snippet.textContent = item.Snippet;
+                author.textContent = item.Author;
+                date.textContent = item.Date;
+                indexText.textContent = `${i + 1} / ${news.length}`;
+            }
+
+            document.getElementById('jumboPrev').addEventListener('click', function () {
+                index = (index - 1 + news.length) % news.length;
+                render(index);
+            });
+
+            document.getElementById('jumboNext').addEventListener('click', function () {
+                index = (index + 1) % news.length;
+                render(index);
+            });
+
+            /* ---- Push notification toast + news popup ---- */
+            const toast = document.getElementById('newsToast');
+            const toastTag = document.getElementById('toastTag');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastClose = document.getElementById('toastClose');
+
+            const overlay = document.getElementById('newsModalOverlay');
+            const modalImage = document.getElementById('modalImage');
+            const modalEyebrow = document.getElementById('modalEyebrow');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalAuthor = document.getElementById('modalAuthor');
+            const modalDate = document.getElementById('modalDate');
+            const modalText = document.getElementById('modalText');
+            const modalClose = document.getElementById('modalClose');
+
+            let toastNewsIndex = 0;
+            let autoCloseTimer = null;
+
+            function showToast(i) {
+                const item = news[i];
+                if (!item) return;
+                toastNewsIndex = i;
+                toastTag.textContent = item.Tag;
+                toastTitle.textContent = item.Title;
+                toast.classList.add('show');
+
+                clearTimeout(autoCloseTimer);
+                autoCloseTimer = setTimeout(hideToast, 5000); // auto-close after 5s
+            }
+
+            function hideToast() {
+                toast.classList.remove('show');
+                clearTimeout(autoCloseTimer);
+            }
+
+            function openModal(i) {
+                const item = news[i];
+                if (!item) return;
+                modalImage.src = item.Image;
+                modalEyebrow.textContent = item.Tag;
+                modalTitle.textContent = item.Title;
+                modalAuthor.textContent = item.Author;
+                modalDate.textContent = item.Date;
+                modalText.textContent = item.Snippet;
+                overlay.classList.add('active');
+            }
+
+            function closeModal() {
+                overlay.classList.remove('active');
+            }
+
+            // Clicking the toast opens the news popup
+            toast.addEventListener('click', function () {
+                hideToast();
+                openModal(toastNewsIndex);
+            });
+
+            // The close button should not also open the popup
+            toastClose.addEventListener('click', function (e) {
+                e.stopPropagation();
+                hideToast();
+            });
+
+            modalClose.addEventListener('click', closeModal);
+            overlay.addEventListener('click', function (e) {
+                if (e.target === overlay) closeModal();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeModal();
+            });
+
+            // Show the newest news as a push notification shortly after load
+            setTimeout(function () {
+                showToast(news.length - 1);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
