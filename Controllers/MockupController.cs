@@ -33,5 +33,10 @@ namespace MasterLandingPage.Controllers
         {
             return View();
         }
+
+        public IActionResult Six()
+        {
+            return View();
+        }
     }
 }

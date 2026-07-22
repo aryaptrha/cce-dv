@@ -1,0 +1,142 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "CCE — Enterprise Workspace";
+
+    // Exactly 5 applications — fixed (mirrors Mockup One)
+    var apps = new[]
+    {
+        new { Key = "era",         Name = "eRA",         Icon = "bi-people-fill", Label = "01" },
+        new { Key = "eQara",       Name = "eQara",       Icon = "bi-cash-stack",  Label = "02" },
+        new { Key = "fimo",        Name = "FiMO",        Icon = "bi-box-seam",    Label = "03" },
+        new { Key = "eportal",     Name = "ePortal",     Icon = "bi-headset",     Label = "04" },
+        new { Key = "eportal-mli", Name = "ePortal MLI", Icon = "bi-kanban",      Label = "05" }
+    };
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CCE</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/six.css" asp-append-version="true">
+</head>
+<body>
+
+    <div class="cp">
+
+        <!-- ================= BACKGROUND ================= -->
+        <div class="cp-bg" aria-hidden="true">
+            <div class="cp-bg__grid"></div>
+            <div class="cp-bg__glow cp-bg__glow--1"></div>
+            <div class="cp-bg__glow cp-bg__glow--2"></div>
+        </div>
+
+        <!-- ================= NAVBAR ================= -->
+        <nav class="cp-nav">
+            <div class="cp-nav__inner">
+                <a href="#top" class="cp-brand">
+                    <span class="cp-brand__mark"></span>
+                    <span class="cp-brand__text">CCE</span>
+                    <span class="cp-brand__badge">Enterprise</span>
+                </a>
+
+                <ul class="cp-nav__links">
+                    <li><a href="#top" class="is-active">Overview</a></li>
+                    <li><a href="#applications">Applications</a></li>
+                    <li><a href="#" data-toast="Opening support…">Support</a></li>
+                </ul>
+
+                <div class="cp-nav__actions">
+                    <button class="cp-btn cp-btn--ghost" data-toast="Signed in as arya@cce.local">
+                        <i class="bi bi-person-circle"></i>
+                        <span>Sign in</span>
+                    </button>
+                    <button class="cp-btn cp-btn--solid" data-toast="Opening workspace…">
+                        <span>Open workspace</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+
+                <button class="cp-nav__toggle" id="cpNavToggle" aria-label="Toggle navigation" aria-expanded="false">
+                    <i class="bi bi-list icon-open"></i>
+                    <i class="bi bi-x-lg icon-close"></i>
+                </button>
+            </div>
+
+            <div class="cp-drawer" id="cpDrawer" aria-hidden="true">
+                <div class="cp-drawer__backdrop" id="cpDrawerBackdrop"></div>
+                <div class="cp-drawer__panel">
+                    <ul class="cp-drawer__links">
+                        <li><a href="#top" class="is-active">Overview</a></li>
+                        <li><a href="#applications">Applications</a></li>
+                        <li><a href="#" data-toast="Opening support…">Support</a></li>
+                    </ul>
+                    <div class="cp-drawer__actions">
+                        <button class="cp-btn cp-btn--ghost" data-toast="Signed in as arya@cce.local">
+                            <i class="bi bi-person-circle"></i><span>Sign in</span>
+                        </button>
+                        <button class="cp-btn cp-btn--solid" data-toast="Opening workspace…">
+                            <span>Open workspace</span><i class="bi bi-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ================= MAIN (fits viewport, no scroll) ================= -->
+        <main class="cp-main" id="top">
+
+            <!-- Jumbotron — corporate news + image only -->
+            <article class="cp-jumbo" data-toast="Opening featured news…">
+                <img class="cp-jumbo__img"
+                     src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80"
+                     alt="Team collaborating in a modern workspace" />
+                <div class="cp-jumbo__scrim"></div>
+                <div class="cp-jumbo__content">
+                    <span class="cp-jumbo__eyebrow">Corporate News</span>
+                    <h1 class="cp-jumbo__title">Reimagining our internal operations for the year ahead.</h1>
+                    <p class="cp-jumbo__lede">
+                        A single workspace for the five systems that power the company —
+                        designed to feel calm, coherent, and fast.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Applications -->
+            <section class="cp-apps" id="applications">
+                <div class="cp-apps__grid">
+                    @foreach (var app in apps)
+                    {
+                        <a href="#" class="cp-card cp-card--@app.Key" data-app="@app.Name">
+                            <div class="cp-card__glow"></div>
+                            <span class="cp-card__icon"><i class="bi @app.Icon"></i></span>
+                            <span class="cp-card__label">@app.Label</span>
+                            <h3 class="cp-card__title">@app.Name</h3>
+                        </a>
+                    }
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="cp-footer">
+            <div class="cp-footer__inner">
+                <div class="cp-footer__brand">
+                    <span class="cp-brand__mark"></span>
+                    <span>CCE Enterprise Workspace</span>
+                </div>
+                <div class="cp-footer__meta">© 2026 CCE · Internal build</div>
+            </div>
+        </footer>
+
+        <div class="cp-notify" id="cpNotify" aria-live="polite" aria-label="Notifications"></div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/six.js" asp-append-version="true"></script>
+</body>
+</html>
