@@ -1,17 +1,124 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Master Landing Page Showcase";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Select a mockup to preview:</p>
+<!-- Google Fonts Inter & Bootstrap Icons -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <div class="d-grid gap-2 col-6 mx-auto mt-4">
-        <a class="btn btn-primary btn-lg" asp-controller="Mockup" asp-action="One">Mockup One</a>
-        <a class="btn btn-primary btn-lg" asp-controller="Mockup" asp-action="Two">Mockup Two</a>
-        <a class="btn btn-primary btn-lg" asp-controller="Mockup" asp-action="Three">Mockup Three</a>
-        <a class="btn btn-primary btn-lg" asp-controller="Mockup" asp-action="Four">Mockup Four</a>
-        <a class="btn btn-primary btn-lg" asp-controller="Mockup" asp-action="Five">Mockup Five</a>
-        <a class="btn btn-primary btn-lg" asp-controller="Mockup" asp-action="Six">Mockup Six</a>
-    </div>
+<style>
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background-color: #f8fafc;
+        color: #0f172a;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 2rem 1rem;
+    }
+
+    .mockup-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        max-width: 640px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .mockup-card {
+        background: #ffffff;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 2.25rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        text-decoration: none;
+        color: inherit;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mockup-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.1);
+        border-color: #cbd5e1;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .card-title {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #0f2942;
+        margin-bottom: 1.25rem;
+    }
+
+    .btn-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        transition: background-color 0.2s;
+        border: none;
+        width: 100%;
+    }
+
+    .btn-seven {
+        background-color: #0284c7;
+        color: #ffffff;
+    }
+
+    .btn-seven:hover {
+        background-color: #0369a1;
+        color: #ffffff;
+    }
+
+    .btn-eight {
+        background-color: #0f2942;
+        color: #ffffff;
+    }
+
+    .btn-eight:hover {
+        background-color: #1e3a8a;
+        color: #ffffff;
+    }
+
+    @@media (max-width: 640px) {
+        .mockup-grid {
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+    }
+</style>
+
+<div class="mockup-grid">
+
+    <!-- MOCKUP SEVEN CARD -->
+    <a asp-controller="Mockup" asp-action="Seven" class="mockup-card">
+        <h2 class="card-title">Mockup Seven</h2>
+        <span class="btn-action btn-seven">
+            Buka Mockup Seven <i class="bi bi-arrow-right"></i>
+        </span>
+    </a>
+
+    <!-- MOCKUP EIGHT CARD -->
+    <a asp-controller="Mockup" asp-action="Eight" class="mockup-card">
+        <h2 class="card-title">Mockup Eight</h2>
+        <span class="btn-action btn-eight">
+            Buka Mockup Eight <i class="bi bi-arrow-right"></i>
+        </span>
+    </a>
+
 </div>

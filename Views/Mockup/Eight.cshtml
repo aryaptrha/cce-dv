@@ -1,0 +1,422 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "e-Regulatory Portal - Health Regulatory Affairs Agency";
+}
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <!-- Google Fonts & Bootstrap Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="~/css/eight.css" asp-append-version="true" />
+</head>
+<body>
+
+    <!-- ==========================================================================
+       1. STREAMLINED NAVBAR WITH MOBILE TOGGLE
+       ========================================================================== -->
+    <nav class="hra-header">
+        <div class="hra-header-container">
+            <a href="#" class="hra-brand">
+                <div class="hra-logo-badge">HRA</div>
+                <div class="hra-brand-info">
+                    <span class="hra-brand-title">E-REGULATORY PORTAL</span>
+                    <span class="hra-brand-subtitle">Health Regulatory Affairs Agency</span>
+                </div>
+            </a>
+
+            <!-- Mobile Hamburger Toggle Button -->
+            <button type="button" class="hra-mobile-toggle" id="hraNavToggle" aria-label="Toggle Navigation">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <!-- Navigation Links -->
+            <ul class="hra-nav" id="hraNavMenu">
+                <li><a href="#applicationsGrid" class="hra-nav-link active">Portal Aplikasi</a></li>
+                <li><a href="#hraActivities" class="hra-nav-link">Layanan Konsultasi</a></li>
+                <li><a href="#hraSchedule" class="hra-nav-link">Agenda Kegiatan</a></li>
+                <li><a href="#hraAnnouncements" class="hra-nav-link">Pengumuman</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ==========================================================================
+       2. NEWS JUMBOTRON (FULL HORIZONTAL IMAGE WITH GLASSMORPHISM OVERLAY)
+       ========================================================================== -->
+    <section class="hra-jumbo">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1920&q=80" alt="News Jumbotron HRA" class="hra-jumbo-img" />
+        <div class="hra-jumbo-scrim"></div>
+        <div class="hra-jumbo-glass-card">
+            <span class="jumbo-eyebrow">Pengumuman Utama HRA</span>
+            <h1 class="jumbo-title">Peluncuran Layanan Single Window e-Regulatory Portal Beroperasi Penuh</h1>
+            <p class="jumbo-lede">
+                Portal terpadu untuk mempermudah akses seluruh pelaku industri farmasi dan masyarakat dalam proses registrasi obat, bimbingan teknis regulatori, serta transparansi pengawasan obat.
+            </p>
+            <div>
+                <a href="#applicationsGrid" class="btn-jumbo-primary">
+                    Buka Ekosistem Aplikasi HRA <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       3. HERO & CORE APPLICATIONS GRID
+       ========================================================================== -->
+    <section class="hra-hero" id="applicationsGrid">
+        <div class="hra-hero-container">
+            <div class="hra-hero-header">
+                <span class="hra-badge-tag">
+                    <i class="bi bi-cpu"></i> Integrated e-Regulatory Portal
+                </span>
+                <h1 class="hra-hero-title">e-Regulatory Portal Aplikasi &amp; Layanan Regulatori Obat HRA</h1>
+                <p class="hra-hero-desc">
+                    Pintu gerbang tunggal untuk mengakses seluruh ekosistem aplikasi registrasi obat, penjaminan mutu regulatori, dan konsultasi tatap muka online/offline HRA Agency.
+                </p>
+            </div>
+
+            <!-- CORE APPLICATIONS GATEWAY LAUNCHERS -->
+            <div class="apps-grid">
+
+                <!-- APPLICATION 1: eRA -->
+                <div class="app-card" onclick="launchHraApp('eRA (e-Registrasi Obat)', '#')">
+                    <div class="app-icon-box"><i class="bi bi-capsule"></i></div>
+                    <h2 class="app-name">eRA</h2>
+                    <div class="app-fullname">e-Registrasi Obat (Regulatory Affairs)</div>
+                </div>
+
+                <!-- APPLICATION 2: e-QARA -->
+                <div class="app-card" onclick="launchHraApp('e-QARA', '#')">
+                    <div class="app-icon-box"><i class="bi bi-shield-check"></i></div>
+                    <h2 class="app-name">e-QARA</h2>
+                    <div class="app-fullname">e-Quality Assurance &amp; Regulatory Affairs</div>
+                </div>
+
+                <!-- APPLICATION 3: eRML (DVL & MLI) -->
+                <div class="app-card" onclick="launchHraApp('eRML (DVL & MLI)', '#')">
+                    <div class="app-icon-box"><i class="bi bi-kanban"></i></div>
+                    <h2 class="app-name">eRML</h2>
+                    <div class="app-fullname">eRML (DVL &amp; MLI System)</div>
+                </div>
+
+                <!-- APPLICATION 4: FIMO -->
+                <div class="app-card" onclick="launchHraApp('FiMO', '#')">
+                    <div class="app-icon-box"><i class="bi bi-box-seam"></i></div>
+                    <h2 class="app-name">FiMO</h2>
+                    <div class="app-fullname">Field Inspector &amp; Financial Monitoring</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       4. LAYANAN BIMBINGAN / HRA ACTIVITIES (DUMMY PLACEHOLDER TEXT)
+       ========================================================================== -->
+    <main class="hra-container">
+
+        <div id="hraActivities" class="section-title-box">
+            <h2 class="section-main-title">Kegiatan &amp; Layanan Bimbingan HRA</h2>
+            <p class="section-sub-title">Layanan asistensi regulatori, desk konsultasi tatap muka, dan pendampingan registrasi obat HRA</p>
+        </div>
+
+        <div class="activities-grid">
+
+            <!-- ACTIVITY 1: GREEN ROOM (GR) -->
+            <div class="activity-card">
+                <div class="activity-icon-header">
+                    <div class="activity-icon icon-gr"><i class="bi bi-door-open-fill"></i></div>
+                    <div>
+                        <h3 class="activity-title">Green Room (GR)</h3>
+                        <span style="font-size: 0.78rem; color: var(--hra-gold-dark); font-weight: 700;">Konsultasi Intensif Pre-Submission</span>
+                    </div>
+                </div>
+                <p class="activity-desc">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+                </p>
+                <ul class="activity-meta-list">
+                    <li class="activity-meta-item"><i class="bi bi-clock"></i> Kuota: 15 Sesi per Hari</li>
+                    <li class="activity-meta-item"><i class="bi bi-geo-alt"></i> Lokasi: HRA Central Tower Lt. 2 / Hybrid Zoom</li>
+                    <li class="activity-meta-item"><i class="bi bi-check2-square"></i> Gratis tanpa dipungut biaya</li>
+                </ul>
+                <button type="button" class="btn-activity-action" onclick="openBookingModal('Green Room (GR)')">
+                    <i class="bi bi-calendar-plus"></i> Daftar Sesi Green Room
+                </button>
+            </div>
+
+            <!-- ACTIVITY 2: DESK KONSULTASI REGISTRASI -->
+            <div class="activity-card">
+                <div class="activity-icon-header">
+                    <div class="activity-icon icon-desk"><i class="bi bi-headset"></i></div>
+                    <div>
+                        <h3 class="activity-title">Desk Konsultasi Online</h3>
+                        <span style="font-size: 0.78rem; color: var(--hra-blue); font-weight: 700;">Bimbingan Teknis Berkas</span>
+                    </div>
+                </div>
+                <p class="activity-desc">
+                    Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.
+                </p>
+                <ul class="activity-meta-list">
+                    <li class="activity-meta-item"><i class="bi bi-clock"></i> Operasional: Selasa &amp; Kamis</li>
+                    <li class="activity-meta-item"><i class="bi bi-laptop"></i> Media: Video Conference Live Desk</li>
+                    <li class="activity-meta-item"><i class="bi bi-people"></i> Petugas: Tim Evaluator HRA</li>
+                </ul>
+                <button type="button" class="btn-activity-action" onclick="openBookingModal('Desk Konsultasi Online')">
+                    <i class="bi bi-laptop"></i> Ambil Tiket Desk Konsul
+                </button>
+            </div>
+
+            <!-- ACTIVITY 3: ASPIRASI (ASISTENSI REGULATORI TEMATIK) -->
+            <div class="activity-card">
+                <div class="activity-icon-header">
+                    <div class="activity-icon icon-aspirasi"><i class="bi bi-award-fill"></i></div>
+                    <div>
+                        <h3 class="activity-title">ASPIRASI &amp; UMK</h3>
+                        <span style="font-size: 0.78rem; color: var(--hra-gold); font-weight: 700;">Asistensi Regulatori Tematik</span>
+                    </div>
+                </div>
+                <p class="activity-desc">
+                    Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
+                </p>
+                <ul class="activity-meta-list">
+                    <li class="activity-meta-item"><i class="bi bi-building"></i> Sasaran: Industri Farmasi &amp; UMK</li>
+                    <li class="activity-meta-item"><i class="bi bi-journal-text"></i> Pendampingan Dokumen CTD/ACTD</li>
+                    <li class="activity-meta-item"><i class="bi bi-lightning-charge"></i> Jalur Percepatan (Fast-Track)</li>
+                </ul>
+                <button type="button" class="btn-activity-action" onclick="openBookingModal('Program ASPIRASI UMK')">
+                    <i class="bi bi-info-circle"></i> Pelajari Program ASPIRASI
+                </button>
+            </div>
+
+        </div>
+
+        <!-- ==========================================================================
+           5. TWO-COLUMN LAYOUT: SCHEDULE & ANNOUNCEMENTS
+           ========================================================================== -->
+        <div class="two-column-layout">
+
+            <!-- COLUMN 1: JADWAL & AGENDA KOMNAS / FORUM -->
+            <div id="hraSchedule" class="card-block">
+                <div class="card-block-header">
+                    <h3 class="card-block-title">
+                        <i class="bi bi-calendar-week" style="color: var(--hra-blue);"></i> Agenda &amp; Jadwal Kegiatan HRA
+                    </h3>
+                    <span style="font-size: 0.78rem; color: var(--hra-text-muted); font-weight: 600;">Juli - Agustus 2026</span>
+                </div>
+
+                <div class="table-responsive-wrapper">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Kegiatan HRA</th>
+                                <th>Status / Media</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>24 Jul 2026</strong></td>
+                                <td>Rapat Komite Penilaian Obat HRA (Biologi &amp; Inovatif)</td>
+                                <td><span style="color: #059669; font-weight: 700;">Hybrid Meeting</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>28 Jul 2026</strong></td>
+                                <td>Forum Komunikasi Registrasi Obat HRA - Evaluasi RMP</td>
+                                <td><span style="color: #1d4ed8; font-weight: 700;">Auditorium HRA Central</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>05 Ags 2026</strong></td>
+                                <td>Desk Konsultasi Masal Pendampingan Obat Generik Terencana</td>
+                                <td><span style="color: #059669; font-weight: 700;">Virtual Zoom</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>14 Ags 2026</strong></td>
+                                <td>Workshop PMR: Perkuatan Evaluasi Pre-Market Obat Risk Management</td>
+                                <td><span style="color: #b45309; font-weight: 700;">Ruang Rapat HRA</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- COLUMN 2: PENGUMUMAN & REGULATORY NEWS -->
+            <div id="hraAnnouncements" class="card-block">
+                <div class="card-block-header">
+                    <h3 class="card-block-title">
+                        <i class="bi bi-newspaper" style="color: var(--hra-gold-dark);"></i> Pengumuman &amp; Berita HRA
+                    </h3>
+                    <a href="#" style="font-size: 0.78rem; font-weight: 700;" onclick="showHraToast('Membuka arsip pengumuman HRA...')">Lihat Semua</a>
+                </div>
+
+                <ul class="announcement-list">
+                    <li class="announcement-item">
+                        <div class="announcement-date">Jumat, 17 Juli 2026</div>
+                        <h4 class="announcement-title">Persetujuan Registrasi Obat Inovatif Terbaru Tirzepatide untuk Terapi DM Tipe 2</h4>
+                        <p class="announcement-desc">Tim Evaluator HRA telah menerbitkan persetujuan izin edar obat inovatif terapi DM Tipe 2 dengan jalur evaluasi komprehensif.</p>
+                    </li>
+                    <li class="announcement-item">
+                        <div class="announcement-date">Selasa, 30 Juni 2026</div>
+                        <h4 class="announcement-title">Pembaruan Modul Sistem Pembayaran Billing PNBP Registrasi Obat pada Aplikasi FiMO</h4>
+                        <p class="announcement-desc">Pengguna jasa diimbau menggunakan kode billing SIMPONI terbaru untuk menghindari kegagalan konfirmasi otomatis.</p>
+                    </li>
+                    <li class="announcement-item">
+                        <div class="announcement-date">Rabu, 10 Juni 2026</div>
+                        <h4 class="announcement-title">Hasil Pelaksanaan Forum Komunikasi Publik Registrasi Obat HRA Periode Mei-Juni 2026</h4>
+                        <p class="announcement-desc">Ringkasan masukan stakeholder dan perbaikan garis waktu evaluasi dokumen registrasi obat telah dipublikasikan.</p>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- ==========================================================================
+           6. PUBLIC SERVICE RECOGNITION (PETUGAS PELAYANAN TERBAIK)
+           ========================================================================== -->
+        <div class="staff-section">
+            <div class="section-title-box" style="margin-bottom: 1.15rem;">
+                <h3 class="section-main-title">Petugas Pelayanan Publik Terbaik HRA</h3>
+                <p class="section-sub-title">Apresiasi kinerja petugas konsultasi &amp; evaluator registrasi obat periode Triwulan II 2026</p>
+            </div>
+
+            <div class="staff-grid">
+                <div class="staff-card">
+                    <div class="staff-avatar">NK</div>
+                    <div>
+                        <h4 class="staff-name">Lorem Ipsum, S.Si, Apt</h4>
+                        <span class="staff-role">Lorem Ipsum dolor sit amet</span>
+                    </div>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-avatar">MS</div>
+                    <div>
+                        <h4 class="staff-name">Lorem Ipsum, S.Kom</h4>
+                        <span class="staff-role">Lorem Ipsum dolor sit amet</span>
+                    </div>
+                </div>
+
+                <div class="staff-card">
+                    <div class="staff-avatar">NA</div>
+                    <div>
+                        <h4 class="staff-name">Lorem Ipsum, M.Farm</h4>
+                        <span class="staff-role">Lorem Ipsum dolor sit amet</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==========================================================================
+       7. MODAL BOOKING DESK KONSULTASI / GREEN ROOM
+       ========================================================================== -->
+    <div class="hra-modal-backdrop" id="grModalBackdrop">
+        <div class="hra-modal">
+            <div class="modal-header-box">
+                <div id="modalServiceTitle" class="modal-header-title">Pendaftaran Desk Konsultasi HRA</div>
+                <button type="button" class="btn-modal-close" id="btnCloseModal">&times;</button>
+            </div>
+
+            <form id="bookingForm">
+                <div class="modal-body-box">
+                    <div class="form-group">
+                        <label class="form-label">Nama Perusahaan / Industri Farmasi</label>
+                        <input type="text" id="inputCompany" class="form-input" placeholder="Contoh: PT Farmasi Sejahtera Indonesia" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Nama Pemohon / Apoteker Penanggung Jawab</label>
+                        <input type="text" id="inputName" class="form-input" placeholder="Contoh: apt. Budi Santoso, S.Farm" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Nomor Agenda Registrasi / Nomor Dokumen (Jika Ada)</label>
+                        <input type="text" id="inputRegNo" class="form-input" placeholder="Contoh: R-202607-00123" />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Topik Konsultasi</label>
+                        <select class="form-select" required>
+                            <option value="">-- Pilih Topik Konsultasi --</option>
+                            <option value="Kelengkapan Dokumen CTD">Kelengkapan Dokumen CTD / ACTD</option>
+                            <option value="Uji Klinik &amp; Bioekivalensi">Uji Klinik &amp; Bioekivalensi (BE)</option>
+                            <option value="Variasi Izin Edar">Variasi Izin Edar / Perubahan Formula</option>
+                            <option value="Kendala Aplikasi eRA / e-QARA">Kendala Teknis Aplikasi eRA / e-QARA</option>
+                            <option value="Pendampingan UMK / ASPIRASI">Pendampingan UMK / Program ASPIRASI</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Ringkasan Kendala / Hal yang Ingin Dikonsultasikan</label>
+                        <textarea class="form-textarea" rows="3" placeholder="Jelaskan secara singkat poin-poin yang memerlukan arahan dari evaluator HRA..." required></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer-box">
+                    <button type="button" class="btn-activity-action" id="btnCancelModal" style="border-color: #cbd5e1; color: var(--hra-text);">Batal</button>
+                    <button type="submit" class="btn-app-launch" style="width: auto; padding: 0.5rem 1.25rem;">Kirim Pendaftaran Tiket</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       8. FOOTER
+       ========================================================================== -->
+    <footer class="hra-footer">
+        <div class="footer-inner">
+            <div>
+                <div class="footer-title">HRA AGENCY</div>
+                <p class="footer-text">
+                    Health Regulatory Affairs Agency - Direktorat Registrasi dan Penjaminan Mutu Obat.
+                </p>
+                <div style="font-size: 0.85rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 0.35rem;">
+                    <span><i class="bi bi-geo-alt-fill" style="color: var(--hra-gold);"></i> HRA Central Executive Tower, Jl. HRA Utama No. XX, Jakarta Pusat, Indonesia</span>
+                    <span><i class="bi bi-telephone-fill" style="color: var(--hra-gold);"></i> Telepon: +62 21 555-0199 / +62 21 555-0200</span>
+                    <span><i class="bi bi-envelope-fill" style="color: var(--hra-gold);"></i> Email: info@hra-portal.go.id / support@hra-apps.go.id</span>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="footer-head-title">Aplikasi e-Regulatory Portal</h4>
+                <ul class="footer-link-list">
+                    <li><a href="#" onclick="launchHraApp('eRA', '#')">eRA (e-Registrasi Obat)</a></li>
+                    <li><a href="#" onclick="launchHraApp('e-QARA', '#')">e-QARA System</a></li>
+                    <li><a href="#" onclick="launchHraApp('eRML (DVL & MLI)', '#')">eRML (DVL &amp; MLI)</a></li>
+                    <li><a href="#" onclick="launchHraApp('FiMO', '#')">FiMO Monitoring</a></li>
+                    <li><a href="#" onclick="launchHraApp('HRA Main Portal', '#')">HRA Main Portal</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-head-title">Layanan Bimbingan</h4>
+                <ul class="footer-link-list">
+                    <li><a href="#" onclick="openBookingModal('Green Room')">Green Room (GR)</a></li>
+                    <li><a href="#" onclick="openBookingModal('Desk Konsultasi')">Desk Konsultasi Online</a></li>
+                    <li><a href="#">Program ASPIRASI UMK</a></li>
+                    <li><a href="#">Informatorium Obat HRA</a></li>
+                    <li><a href="#">Cek Produk HRA Obat</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom-bar">
+            <div>&copy; 2026 Health Regulatory Affairs (HRA). Hak Cipta Dilindungi.</div>
+            <div>Built for Master Landing Page Mockup (Mockup Eight - e-Regulatory Portal)</div>
+        </div>
+    </footer>
+
+    <!-- SweetAlert2 & Custom Script -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/eight.js" asp-append-version="true"></script>
+</body>
+</html>

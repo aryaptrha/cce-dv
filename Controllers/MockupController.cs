@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 
 namespace MasterLandingPage.Controllers
 {
@@ -35,6 +35,16 @@ namespace MasterLandingPage.Controllers
         }
 
         public IActionResult Six()
+        {
+            return View();
+        }
+
+        public IActionResult Seven()
+        {
+            return View();
+        }
+
+        public IActionResult Eight()
         {
             return View();
         }
